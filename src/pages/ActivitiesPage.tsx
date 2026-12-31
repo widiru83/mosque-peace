@@ -91,8 +91,8 @@ export function ActivitiesPage() {
           onClick={() => handleTabSwitch('routine')}
           className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === 'routine'
-              ? 'bg-[#0F5C4C] text-white'
-              : 'bg-[#F2EFE9] text-[#1C2421] border border-[#E3DDD0]'
+              ? 'bg-[#1565C0] text-white'
+              : 'bg-[#ECEFF4] text-[#1E293B] border border-[#D5DCE4]'
           }`}
         >
           Kegiatan Rutin
@@ -102,8 +102,8 @@ export function ActivitiesPage() {
           onClick={() => handleTabSwitch('event')}
           className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === 'event'
-              ? 'bg-[#0F5C4C] text-white'
-              : 'bg-[#F2EFE9] text-[#1C2421] border border-[#E3DDD0]'
+              ? 'bg-[#1565C0] text-white'
+              : 'bg-[#ECEFF4] text-[#1E293B] border border-[#D5DCE4]'
           }`}
         >
           Event Khusus &amp; RAB
@@ -111,16 +111,16 @@ export function ActivitiesPage() {
       </div>
 
       {/* Form Tambah Kegiatan */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-4">
-        <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-          <Plus className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-4">
+        <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+          <Plus className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
           <span>Tambah {activeTab === 'routine' ? 'Kegiatan Rutin' : 'Event Khusus'}</span>
         </h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="act-title" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-title" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Nama Kegiatan
               </label>
               <input
@@ -132,19 +132,19 @@ export function ActivitiesPage() {
                   activeTab === 'routine' ? 'Mis. Kajian Subuh Ahad' : 'Mis. Panitia Qurban 1448H'
                 }
                 required
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
               />
             </div>
 
             <div>
-              <label htmlFor="act-cat" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-cat" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Kategori
               </label>
               <select
                 id="act-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
               >
                 {categoryOptions.map((c) => (
                   <option key={c} value={c}>
@@ -155,21 +155,21 @@ export function ActivitiesPage() {
             </div>
 
             <div>
-              <label htmlFor="act-rab" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-rab" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Target RAB (Rp)
               </label>
               <RupiahInput id="act-rab" value={budgetTarget} onChange={setBudgetTarget} />
             </div>
 
             <div>
-              <label htmlFor="act-status" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-status" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Status
               </label>
               <select
                 id="act-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ActivityStatus)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
               >
                 <option value="planned">Direncanakan</option>
                 <option value="ongoing">Berjalan</option>
@@ -179,7 +179,7 @@ export function ActivitiesPage() {
             </div>
 
             <div>
-              <label htmlFor="act-start" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-start" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Tanggal Mulai
               </label>
               <input
@@ -187,12 +187,12 @@ export function ActivitiesPage() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
               />
             </div>
 
             <div>
-              <label htmlFor="act-end" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="act-end" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Tanggal Selesai (Opsional)
               </label>
               <input
@@ -200,13 +200,13 @@ export function ActivitiesPage() {
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="act-desc" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="act-desc" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Deskripsi / Catatan RAB
             </label>
             <input
@@ -215,7 +215,7 @@ export function ActivitiesPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Rincian singkat program atau kebutuhan anggaran..."
-              className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421]"
+              className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B]"
             />
           </div>
 
@@ -227,7 +227,7 @@ export function ActivitiesPage() {
           )}
 
           {success && (
-            <div className="flex items-center gap-2 rounded-xl bg-[#0F5C4C]/10 border border-[#0F5C4C]/30 px-3.5 py-2.5 text-xs text-[#0F5C4C] font-medium">
+            <div className="flex items-center gap-2 rounded-xl bg-[#1565C0]/10 border border-[#1565C0]/30 px-3.5 py-2.5 text-xs text-[#1565C0] font-medium">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{success}</span>
             </div>
@@ -236,7 +236,7 @@ export function ActivitiesPage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-[#0F5C4C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0B493C] cursor-pointer"
+              className="rounded-xl bg-[#1565C0] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] cursor-pointer"
             >
               Simpan Kegiatan
             </button>
@@ -247,7 +247,7 @@ export function ActivitiesPage() {
       {/* Daftar Kegiatan & Galeri Dokumentasi */}
       <section className="space-y-4">
         {activeActivities.length === 0 ? (
-          <div className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-8 text-center text-sm text-[#53605B]">
+          <div className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-8 text-center text-sm text-[#5B6B7C]">
             Belum ada data {activeTab === 'routine' ? 'Kegiatan Rutin' : 'Event Khusus'}.
           </div>
         ) : (
@@ -258,23 +258,23 @@ export function ActivitiesPage() {
             return (
               <article
                 key={act.id}
-                className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-4"
+                className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F2EFE9] border border-[#E3DDD0] px-2.5 py-0.5 text-[11px] font-semibold text-[#7E5E22]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#ECEFF4] border border-[#D5DCE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#1565C0]">
                         <CalendarHeart className="h-3 w-3" aria-hidden="true" />
                         {act.category}
                       </span>
-                      <span className="rounded-full bg-[#0F5C4C]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F5C4C]">
+                      <span className="rounded-full bg-[#1565C0]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#1565C0]">
                         {act.status}
                       </span>
-                      <span className="text-xs text-[#53605B]">{act.startDate}</span>
+                      <span className="text-xs text-[#5B6B7C]">{act.startDate}</span>
                     </div>
-                    <h4 className="mt-1.5 text-base font-bold text-[#1C2421]">{act.title}</h4>
+                    <h4 className="mt-1.5 text-base font-bold text-[#1E293B]">{act.title}</h4>
                     {act.description && (
-                      <p className="mt-0.5 text-xs text-[#53605B]">{act.description}</p>
+                      <p className="mt-0.5 text-xs text-[#5B6B7C]">{act.description}</p>
                     )}
                   </div>
 
@@ -282,38 +282,38 @@ export function ActivitiesPage() {
                     type="button"
                     onClick={() => void softDeleteActivity(act.id)}
                     aria-label={`Hapus ${act.title}`}
-                    className="rounded-lg p-2 text-[#53605B] hover:bg-red-50 hover:text-red-700 cursor-pointer"
+                    className="rounded-lg p-2 text-[#5B6B7C] hover:bg-red-50 hover:text-red-700 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
                 {/* Realisasi RAB */}
-                <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3.5 space-y-2">
+                <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3.5 space-y-2">
                   <div className="flex flex-wrap justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#1C2421] tabular-nums">
+                    <span className="font-semibold text-[#1E293B] tabular-nums">
                       Serapan Anggaran: {real.absorptionPercent}%
                     </span>
-                    <span className="text-[#53605B] tabular-nums">
-                      Realisasi Belanja: <strong className="text-[#1C2421]">{formatRupiah(real.expenseTotal)}</strong> / Target RAB{' '}
-                      <strong className="text-[#0F5C4C]">{formatRupiah(act.budgetTarget)}</strong>
+                    <span className="text-[#5B6B7C] tabular-nums">
+                      Realisasi Belanja: <strong className="text-[#1E293B]">{formatRupiah(real.expenseTotal)}</strong> / Target RAB{' '}
+                      <strong className="text-[#1565C0]">{formatRupiah(act.budgetTarget)}</strong>
                     </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-[#E3DDD0] overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#D5DCE4] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#0F5C4C]"
+                      className="h-full rounded-full bg-[#1565C0]"
                       style={{ width: `${Math.min(100, real.absorptionPercent)}%` }}
                     />
                   </div>
                   {real.incomeTotal > 0 && (
-                    <p className="text-[11px] text-[#0F5C4C] font-medium tabular-nums">
+                    <p className="text-[11px] text-[#1565C0] font-medium tabular-nums">
                       Pemasukan terkait kegiatan: {formatRupiah(real.incomeTotal)}
                     </p>
                   )}
                 </div>
 
                 {/* Dokumentasi Kegiatan (activity) */}
-                <div className="rounded-xl bg-[#F2EFE9]/60 border border-[#E3DDD0] p-3.5 space-y-3">
+                <div className="rounded-xl bg-[#ECEFF4]/60 border border-[#D5DCE4] p-3.5 space-y-3">
                   <MediaAttachmentPicker
                     label={`Dokumentasi Kegiatan (${docs.length} foto)`}
                     helperText="Unggah foto dokumentasi kegiatan (activity). Maksimal 5 MB (JPG/PNG/WEBP)."

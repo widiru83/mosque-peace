@@ -136,9 +136,9 @@ export function ReportsPage() {
       />
 
       {/* Selector Periode & Filter */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-4">
-        <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-          <CalendarRange className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-4">
+        <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+          <CalendarRange className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
           <span>Periode &amp; Filter Kantong Dana</span>
         </h3>
 
@@ -157,8 +157,8 @@ export function ReportsPage() {
               onClick={() => setPreset(p.id)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 preset === p.id
-                  ? 'bg-[#0F5C4C] text-white'
-                  : 'bg-[#F2EFE9] text-[#1C2421] border border-[#E3DDD0]'
+                  ? 'bg-[#1565C0] text-white'
+                  : 'bg-[#ECEFF4] text-[#1E293B] border border-[#D5DCE4]'
               }`}
             >
               {p.label}
@@ -169,7 +169,7 @@ export function ReportsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {preset === 'monthly' && (
             <div>
-              <label htmlFor="rep-month" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="rep-month" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Pilih Bulan
               </label>
               <input
@@ -177,21 +177,21 @@ export function ReportsPage() {
                 type="month"
                 value={monthKey}
                 onChange={(e) => setMonthKey(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
               />
             </div>
           )}
 
           {preset === 'event' && (
             <div>
-              <label htmlFor="rep-event" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="rep-event" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Pilih Event Khusus
               </label>
               <select
                 id="rep-event"
                 value={eventId}
                 onChange={(e) => setEventId(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
               >
                 {specialEvents.length === 0 ? (
                   <option value="">Belum ada Event Khusus</option>
@@ -207,7 +207,7 @@ export function ReportsPage() {
           )}
 
           <div>
-            <label htmlFor="rep-start" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="rep-start" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Tanggal Mulai
             </label>
             <input
@@ -218,12 +218,12 @@ export function ReportsPage() {
                 setPreset('custom');
                 setStartDate(e.target.value);
               }}
-              className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="rep-end" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="rep-end" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Tanggal Akhir
             </label>
             <input
@@ -234,19 +234,19 @@ export function ReportsPage() {
                 setPreset('custom');
                 setEndDate(e.target.value);
               }}
-              className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="rep-fund" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="rep-fund" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Kantong Dana
             </label>
             <select
               id="rep-fund"
               value={fundId}
               onChange={(e) => setFundId(e.target.value)}
-              className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
             >
               <option value="all">Semua Kantong Dana</option>
               {activeFunds.map((f) => (
@@ -260,25 +260,25 @@ export function ReportsPage() {
 
         {/* Ringkasan Cepat */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[11px] text-[#53605B]">Saldo Awal</p>
-            <p className="mt-0.5 text-sm font-bold text-[#1C2421] tabular-nums">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[11px] text-[#5B6B7C]">Saldo Awal</p>
+            <p className="mt-0.5 text-sm font-bold text-[#1E293B] tabular-nums">
               {formatRupiah(dataset.openingBalance)}
             </p>
           </div>
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[11px] text-[#53605B]">Pemasukan</p>
-            <p className="mt-0.5 text-sm font-bold text-[#0F5C4C] tabular-nums">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[11px] text-[#5B6B7C]">Pemasukan</p>
+            <p className="mt-0.5 text-sm font-bold text-[#1565C0] tabular-nums">
               {formatRupiah(dataset.totalIncome)}
             </p>
           </div>
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[11px] text-[#53605B]">Pengeluaran</p>
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[11px] text-[#5B6B7C]">Pengeluaran</p>
             <p className="mt-0.5 text-sm font-bold text-red-700 tabular-nums">
               {formatRupiah(dataset.totalExpense)}
             </p>
           </div>
-          <div className="rounded-xl bg-[#0F5C4C] text-white p-3">
+          <div className="rounded-xl bg-[#1565C0] text-white p-3">
             <p className="text-[11px] text-white/80">Saldo Akhir</p>
             <p className="mt-0.5 text-sm font-bold tabular-nums">
               {formatRupiah(dataset.closingBalance)}
@@ -289,31 +289,31 @@ export function ReportsPage() {
 
       {/* WhatsApp & PDF Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-4">
+        <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-              <MessageSquareText className="h-4 w-4 text-[#0F5C4C]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+              <MessageSquareText className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
               <span>Preview Teks WhatsApp</span>
             </h3>
-            <label className="inline-flex items-center gap-2 text-xs text-[#1C2421] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#1E293B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={includePaymentInfo}
                 onChange={(e) => setIncludePaymentInfo(e.target.checked)}
-                className="rounded border-[#E3DDD0] text-[#0F5C4C]"
+                className="rounded border-[#D5DCE4] text-[#1565C0]"
               />
               <span>Sertakan Rekening/QRIS</span>
             </label>
           </div>
 
-          <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-4 font-sans text-xs leading-relaxed text-[#1C2421]">
+          <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-4 font-sans text-xs leading-relaxed text-[#1E293B]">
             {waText}
           </pre>
 
           <button
             type="button"
             onClick={handleCopyWa}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F5C4C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B493C] transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] transition-colors cursor-pointer"
           >
             {copied ? (
               <>
@@ -329,19 +329,19 @@ export function ReportsPage() {
           </button>
         </section>
 
-        <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-5 flex flex-col justify-between space-y-4">
+        <section className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-              <FileDown className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+              <FileDown className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
               <span>Export Laporan PDF Resmi (A4)</span>
             </h3>
-            <p className="text-xs text-[#53605B] leading-relaxed">
+            <p className="text-xs text-[#5B6B7C] leading-relaxed">
               Menghasilkan dokumen PDF A4 dengan Kop Masjid, ringkasan saldo per kantong dana &amp;
               posisi kas, tabel mutasi lintas halaman (tanpa transaksi <code>void</code>), progres
               RAB Event Khusus, grid foto dokumentasi (auto-downscale maks. 1200px JPEG 0.72), dan
               blok tanda tangan pengurus.
             </p>
-            <ul className="text-xs text-[#53605B] space-y-1 pt-2">
+            <ul className="text-xs text-[#5B6B7C] space-y-1 pt-2">
               <li>• Jumlah transaksi dalam periode: {dataset.periodTransactions.length}</li>
               <li>• Foto dokumentasi kegiatan: {dataset.activityMedia.length}</li>
               <li>• Penandatangan aktif: {dataset.signers.length}</li>
@@ -359,7 +359,7 @@ export function ReportsPage() {
             type="button"
             onClick={handleExportPdf}
             disabled={pdfBusy}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7E5E22] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#6A4F1C] disabled:opacity-50 transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 transition-colors cursor-pointer"
           >
             <FileDown className="h-4 w-4" aria-hidden="true" />
             <span>{pdfBusy ? 'Menyusun PDF...' : 'Unduh Laporan PDF (A4)'}</span>

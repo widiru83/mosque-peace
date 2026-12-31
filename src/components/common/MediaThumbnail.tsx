@@ -37,8 +37,8 @@ export function MediaThumbnail({ media, onRemove, compact = false }: MediaThumbn
   const sizeKb = Math.max(1, Math.round(media.sizeBytes / 1024));
 
   return (
-    <div className="group relative rounded-xl border border-[#E3DDD0] bg-[#FAF8F3] overflow-hidden">
-      <div className={`${compact ? 'h-20' : 'h-32'} w-full bg-[#F2EFE9] flex items-center justify-center overflow-hidden`}>
+    <div className="group relative rounded-xl border border-[#D5DCE4] bg-[#F6F8FB] overflow-hidden">
+      <div className={`${compact ? 'h-20' : 'h-32'} w-full bg-[#ECEFF4] flex items-center justify-center overflow-hidden`}>
         {src ? (
           <img
             src={src}
@@ -46,16 +46,16 @@ export function MediaThumbnail({ media, onRemove, compact = false }: MediaThumbn
             className="h-full w-full object-cover"
           />
         ) : (
-          <ImageIcon className="h-6 w-6 text-[#53605B]/50" aria-hidden="true" />
+          <ImageIcon className="h-6 w-6 text-[#5B6B7C]/50" aria-hidden="true" />
         )}
       </div>
 
       <div className="px-2.5 py-2 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-[#1C2421]">
+          <p className="truncate text-xs font-medium text-[#1E293B]">
             {media.caption || media.fileName}
           </p>
-          <p className="text-[11px] text-[#53605B] tabular-nums">{sizeKb} KB</p>
+          <p className="text-[11px] text-[#5B6B7C] tabular-nums">{sizeKb} KB</p>
         </div>
 
         {onRemove && (
@@ -63,7 +63,7 @@ export function MediaThumbnail({ media, onRemove, compact = false }: MediaThumbn
             type="button"
             onClick={() => onRemove(media.id)}
             aria-label={`Hapus ${media.fileName}`}
-            className="shrink-0 rounded-lg p-1.5 text-[#53605B] hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+            className="shrink-0 rounded-lg p-1.5 text-[#5B6B7C] hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

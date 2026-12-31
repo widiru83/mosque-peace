@@ -247,7 +247,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
       {health?.needsBackupReminder && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+          className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900"
         >
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
           <span>
@@ -257,37 +257,37 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
       )}
 
       {/* 1. Storage Health & Backup Atomik */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 sm:p-6 shadow-2xs space-y-5">
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-            <HardDrive className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+            <HardDrive className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             <span>Kesehatan Storage &amp; Backup Atomik</span>
           </h3>
           <button
             type="button"
             onClick={handleRequestPersist}
-            className="rounded-xl border border-[#E3DDD0] bg-[#FAF8F3] px-3 py-1.5 text-xs font-semibold text-[#0F5C4C] hover:bg-[#F2EFE9] cursor-pointer"
+            className="rounded-xl border border-[#D5DCE4] bg-[#F6F8FB] px-3 py-1.5 text-xs font-semibold text-[#1565C0] hover:bg-[#ECEFF4] cursor-pointer"
           >
             {health?.persisted ? 'Storage Persisten Aktif ✓' : 'Aktifkan Persistent Storage'}
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[#53605B]">Pemakaian Browser</p>
-            <p className="mt-1 font-bold text-[#1C2421] tabular-nums">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[#5B6B7C]">Pemakaian Browser</p>
+            <p className="mt-1 font-bold text-[#1E293B] tabular-nums">
               {usageMb} MB / {quotaMb} MB
             </p>
           </div>
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[#53605B]">Mode Penyimpanan</p>
-            <p className="mt-1 font-bold text-[#0F5C4C]">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[#5B6B7C]">Mode Penyimpanan</p>
+            <p className="mt-1 font-bold text-[#1565C0]">
               {health?.persisted ? 'Persisten (Aman)' : 'Standar Browser'}
             </p>
           </div>
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3">
-            <p className="text-[#53605B]">Backup Terakhir</p>
-            <p className="mt-1 font-bold text-[#1C2421] tabular-nums">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3">
+            <p className="text-[#5B6B7C]">Backup Terakhir</p>
+            <p className="mt-1 font-bold text-[#1E293B] tabular-nums">
               {health?.lastBackupAt ? health.lastBackupAt.slice(0, 10) : 'Belum pernah'}
             </p>
           </div>
@@ -298,9 +298,9 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             type="button"
             disabled={backupBusy}
             onClick={() => void handleExport('json')}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#B68D40]/60 bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#0F5C4C] hover:bg-[#F2EFE9] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#1976D2]/60 bg-[#F6F8FB] px-4 py-2.5 text-xs font-semibold text-[#1565C0] hover:bg-[#ECEFF4] disabled:opacity-50 cursor-pointer"
           >
-            <Download className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+            <Download className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             <span>Export JSON (Data Cepat)</span>
           </button>
 
@@ -308,7 +308,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             type="button"
             disabled={backupBusy}
             onClick={() => void handleExport('zip')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F5C4C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0B493C] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Export ZIP (Backup Lengkap + Foto)</span>
@@ -324,19 +324,19 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E3DDD0] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C2421] hover:bg-[#F2EFE9] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#D5DCE4] bg-white px-4 py-2.5 text-xs font-semibold text-[#1E293B] hover:bg-[#ECEFF4] cursor-pointer"
           >
-            <Upload className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+            <Upload className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             <span>Import JSON / ZIP</span>
           </button>
         </div>
 
         {parsedImport && (
-          <div className="rounded-xl bg-[#F2EFE9] border border-[#B68D40]/50 p-4 space-y-3">
-            <h4 className="text-xs font-bold text-[#1C2421]">
+          <div className="rounded-xl bg-[#ECEFF4] border border-[#1976D2]/50 p-4 space-y-3">
+            <h4 className="text-xs font-bold text-[#1E293B]">
               Preview File Backup ({parsedImport.kind.toUpperCase()} • Schema v{parsedImport.summary.schemaVersion})
             </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[#53605B] tabular-nums">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[#5B6B7C] tabular-nums">
               <span>Transaksi: {parsedImport.summary.transactionsCount}</span>
               <span>Kegiatan: {parsedImport.summary.activitiesCount}</span>
               <span>Pengurus: {parsedImport.summary.membersCount}</span>
@@ -351,7 +351,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
                   checked={importMode === 'merge'}
                   onChange={() => setImportMode('merge')}
                 />
-                <span className="font-semibold text-[#0F5C4C]">Gabung / Merge (UUID &amp; updatedAt)</span>
+                <span className="font-semibold text-[#1565C0]">Gabung / Merge (UUID &amp; updatedAt)</span>
               </label>
               <label className="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -382,14 +382,14 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
                 type="button"
                 disabled={backupBusy}
                 onClick={handleExecuteImport}
-                className="rounded-xl bg-[#0F5C4C] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-xl bg-[#1565C0] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 Jalankan Import
               </button>
               <button
                 type="button"
                 onClick={() => setParsedImport(null)}
-                className="rounded-xl bg-white border border-[#E3DDD0] px-4 py-2 text-xs font-semibold text-[#1C2421] cursor-pointer"
+                className="rounded-xl bg-white border border-[#D5DCE4] px-4 py-2 text-xs font-semibold text-[#1E293B] cursor-pointer"
               >
                 Batal
               </button>
@@ -405,7 +405,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
         )}
 
         {backupMsg && (
-          <div className="flex items-center gap-2 rounded-xl bg-[#0F5C4C]/10 border border-[#0F5C4C]/30 px-3.5 py-2.5 text-xs text-[#0F5C4C] font-medium">
+          <div className="flex items-center gap-2 rounded-xl bg-[#1565C0]/10 border border-[#1565C0]/30 px-3.5 py-2.5 text-xs text-[#1565C0] font-medium">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{backupMsg}</span>
           </div>
@@ -413,25 +413,25 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
       </section>
 
       {/* 2. Zero-Server Google Drive Sync */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 sm:p-6 shadow-2xs space-y-4">
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 sm:p-6 shadow-2xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-            <Cloud className="h-4 w-4 text-[#0F5C4C]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+            <Cloud className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             <span>Zero-Server Google Drive Sync (MosquePeace_Sync)</span>
           </h3>
-          <span className="rounded-full bg-[#F2EFE9] border border-[#E3DDD0] px-3 py-1 text-xs font-semibold text-[#7E5E22]">
+          <span className="rounded-full bg-[#ECEFF4] border border-[#D5DCE4] px-3 py-1 text-xs font-semibold text-[#1565C0]">
             Status: {syncStatus}
           </span>
         </div>
 
-        <p className="text-xs text-[#53605B] leading-relaxed">
+        <p className="text-xs text-[#5B6B7C] leading-relaxed">
           Sinkronisasi langsung dari browser ke folder <code>MosquePeace_Sync</code> di Google Drive
           menggunakan scope minimal <code>drive.file</code>. Aplikasi tetap berjalan 100% lokal tanpa error jika Google Client ID dikosongkan.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
           <div className="sm:col-span-2">
-            <label htmlFor="gdrive-cid" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="gdrive-cid" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Google OAuth Client ID (Opsional jika belum diset di env)
             </label>
             <input
@@ -440,7 +440,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
               value={clientIdInput}
               onChange={(e) => setClientIdInput(e.target.value)}
               placeholder="1234567890-xxxx.apps.googleusercontent.com"
-              className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2 text-xs font-mono"
+              className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2 text-xs font-mono"
             />
           </div>
 
@@ -448,7 +448,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             type="button"
             disabled={syncStatus === 'Sedang Menyinkronkan'}
             onClick={handleSyncGoogleDrive}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F5C4C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0B493C] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw
               className={`h-4 w-4 ${syncStatus === 'Sedang Menyinkronkan' ? 'animate-spin' : ''}`}
@@ -459,7 +459,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
         </div>
 
         {syncMeta?.lastSyncedAt && (
-          <p className="text-[11px] text-[#53605B]">
+          <p className="text-[11px] text-[#5B6B7C]">
             Terakhir tersinkron: {syncMeta.lastSyncedAt.slice(0, 19).replace('T', ' ')} UTC
           </p>
         )}
@@ -472,7 +472,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
         )}
 
         {syncMessage && (
-          <div className="flex items-center gap-2 rounded-xl bg-[#0F5C4C]/10 border border-[#0F5C4C]/30 px-3.5 py-2.5 text-xs text-[#0F5C4C] font-medium">
+          <div className="flex items-center gap-2 rounded-xl bg-[#1565C0]/10 border border-[#1565C0]/30 px-3.5 py-2.5 text-xs text-[#1565C0] font-medium">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{syncMessage}</span>
           </div>
@@ -480,24 +480,24 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
       </section>
 
       {/* 3. Keamanan Lokal (PIN 6 Digit + Recovery Code) */}
-      <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-5 sm:p-6 space-y-4">
+      <section className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-            <Lock className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+            <Lock className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             <span>Keamanan Lokal (PIN 6 Digit Opsional)</span>
           </h3>
-          <span className="text-xs font-semibold text-[#0F5C4C]">
+          <span className="text-xs font-semibold text-[#1565C0]">
             {pinConfig ? 'PIN Aktif' : 'PIN Nonaktif'}
           </span>
         </div>
 
         {pinConfig ? (
-          <div className="rounded-xl bg-white border border-[#E3DDD0] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl bg-white border border-[#D5DCE4] p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-xs">
-              <ShieldCheck className="h-5 w-5 text-[#0F5C4C]" aria-hidden="true" />
+              <ShieldCheck className="h-5 w-5 text-[#1565C0]" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#1C2421]">PIN 6 Digit sedang melindungi perangkat ini</p>
-                <p className="text-[#53605B]">
+                <p className="font-semibold text-[#1E293B]">PIN 6 Digit sedang melindungi perangkat ini</p>
+                <p className="text-[#5B6B7C]">
                   Auto-lock idle:{' '}
                   <select
                     value={idleMinutes}
@@ -506,7 +506,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
                       setIdleMinutes(val);
                       updatePinIdleMinutes(val);
                     }}
-                    className="ml-1 rounded border border-[#E3DDD0] px-2 py-0.5 text-xs"
+                    className="ml-1 rounded border border-[#D5DCE4] px-2 py-0.5 text-xs"
                   >
                     <option value={0}>Mati</option>
                     <option value={3}>3 menit</option>
@@ -530,10 +530,10 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             </button>
           </div>
         ) : (
-          <form onSubmit={handlePreparePin} className="rounded-xl bg-white border border-[#E3DDD0] p-4 space-y-3">
+          <form onSubmit={handlePreparePin} className="rounded-xl bg-white border border-[#D5DCE4] p-4 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <div>
-                <label htmlFor="new-pin" className="block text-xs font-semibold text-[#1C2421] mb-1">
+                <label htmlFor="new-pin" className="block text-xs font-semibold text-[#1E293B] mb-1">
                   PIN Baru (6 Digit)
                 </label>
                 <input
@@ -544,19 +544,19 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
                   value={newPin}
                   onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="6 digit angka"
-                  className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm tabular-nums"
+                  className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm tabular-nums"
                 />
               </div>
 
               <div>
-                <label htmlFor="idle-min" className="block text-xs font-semibold text-[#1C2421] mb-1">
+                <label htmlFor="idle-min" className="block text-xs font-semibold text-[#1E293B] mb-1">
                   Auto-Lock Saat Idle
                 </label>
                 <select
                   id="idle-min"
                   value={idleMinutes}
                   onChange={(e) => setIdleMinutes(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#E3DDD0] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#D5DCE4] px-3 py-2 text-sm"
                 >
                   <option value={0}>Mati</option>
                   <option value={3}>3 menit</option>
@@ -567,7 +567,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
 
               <button
                 type="submit"
-                className="rounded-xl bg-[#0F5C4C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0B493C] cursor-pointer"
+                className="rounded-xl bg-[#1565C0] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0D47A1] cursor-pointer"
               >
                 Buat PIN &amp; Recovery Code
               </button>
@@ -580,7 +580,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             <p className="text-xs font-bold text-amber-900">
               Simpan Recovery Code Sekali Pakai Ini!
             </p>
-            <p className="rounded-lg bg-white border border-amber-300 px-4 py-2.5 text-center font-mono text-base font-bold tracking-wider text-[#1C2421]">
+            <p className="rounded-lg bg-white border border-amber-300 px-4 py-2.5 text-center font-mono text-base font-bold tracking-wider text-[#1E293B]">
               {pendingRecovery}
             </p>
             <label className="flex items-center gap-2 text-xs text-amber-950 cursor-pointer">
@@ -596,14 +596,14 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
                 type="button"
                 disabled={!recoverySavedConfirmed}
                 onClick={handleFinalizePin}
-                className="rounded-xl bg-[#0F5C4C] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
+                className="rounded-xl bg-[#1565C0] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
               >
                 Aktifkan PIN Sekarang
               </button>
               <button
                 type="button"
                 onClick={() => setPendingRecovery(null)}
-                className="rounded-xl bg-white border border-[#E3DDD0] px-4 py-2 text-xs font-semibold text-[#1C2421] cursor-pointer"
+                className="rounded-xl bg-white border border-[#D5DCE4] px-4 py-2 text-xs font-semibold text-[#1E293B] cursor-pointer"
               >
                 Batal
               </button>
@@ -612,7 +612,7 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
         )}
 
         {pinErr && <p className="text-xs text-red-700 font-medium">{pinErr}</p>}
-        {pinMsg && <p className="text-xs text-[#0F5C4C] font-medium">{pinMsg}</p>}
+        {pinMsg && <p className="text-xs text-[#1565C0] font-medium">{pinMsg}</p>}
       </section>
 
       {pendingConflicts && (

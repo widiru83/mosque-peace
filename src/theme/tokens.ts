@@ -1,14 +1,14 @@
 export const THEME_COLORS = {
-  bgPrimary: '#FAF8F3', // Warm Marble White
-  bgSecondary: '#F2EFE9', // Soft Travertine
+  bgPrimary: '#ECEFF4', // Sencha Modern Crisp Canvas
+  bgSecondary: '#F6F8FB', // Toolbar & Panel Header
   surfaceCard: '#FFFFFF',
-  accentEmerald: '#0F5C4C', // Nabawi Emerald
-  accentEmeraldHover: '#0B493C',
-  accentGold: '#B68D40', // Haramain Gold (decorative/border/icons)
-  accentGoldText: '#7E5E22', // WCAG AA high-contrast gold text on light bg
-  textPrimary: '#1C2421',
-  textMuted: '#53605B',
-  borderSubtle: '#E3DDD0',
+  accentPrimary: '#1565C0', // Sencha Ext JS Crisp Blue
+  accentHover: '#0D47A1',
+  accentSoft: '#E8F1FB',
+  slateDark: '#25313E',
+  textPrimary: '#1E293B',
+  textMuted: '#5B6B7C',
+  borderSubtle: '#D5DCE4',
 } as const;
 
 export function formatRupiah(amount: number): string {

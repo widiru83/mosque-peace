@@ -115,16 +115,16 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
       />
 
       {/* Profil Masjid + Logo */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 sm:p-6 shadow-2xs space-y-5">
-        <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 sm:p-6 shadow-2xs space-y-5">
+        <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+          <Building2 className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
           <span>Profil Masjid &amp; Info Pembayaran</span>
         </h3>
 
         <form onSubmit={handleSaveProfile} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="mp-name" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="mp-name" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Nama Masjid
               </label>
               <input
@@ -133,12 +133,12 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="mp-phone" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="mp-phone" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Kontak Telepon / WhatsApp
               </label>
               <input
@@ -146,12 +146,12 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
                 type="text"
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="mp-addr" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="mp-addr" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Alamat Lengkap
               </label>
               <input
@@ -159,12 +159,12 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="mp-bank" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="mp-bank" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Info Rekening Bank
               </label>
               <input
@@ -172,12 +172,12 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
                 type="text"
                 value={bankAccountInfo}
                 onChange={(e) => setBankAccountInfo(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="mp-qris" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="mp-qris" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Info QRIS
               </label>
               <input
@@ -185,7 +185,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
                 type="text"
                 value={qrisInfo}
                 onChange={(e) => setQrisInfo(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
           )}
 
           {profileMsg && (
-            <div className="flex items-center gap-2 rounded-xl bg-[#0F5C4C]/10 border border-[#0F5C4C]/30 px-3.5 py-2.5 text-xs text-[#0F5C4C] font-medium">
+            <div className="flex items-center gap-2 rounded-xl bg-[#1565C0]/10 border border-[#1565C0]/30 px-3.5 py-2.5 text-xs text-[#1565C0] font-medium">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{profileMsg}</span>
             </div>
@@ -207,7 +207,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-[#0F5C4C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0B493C] cursor-pointer"
+              className="rounded-xl bg-[#1565C0] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] cursor-pointer"
             >
               Simpan Profil Masjid
             </button>
@@ -216,7 +216,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
 
         {/* Logo Masjid */}
         {profile && (
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-4 space-y-3">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-4 space-y-3">
             <MediaAttachmentPicker
               label="Logo Masjid"
               helperText="Disimpan ke IndexedDB (mediaFiles) sebagai logo. Maksimal 5 MB (JPG/PNG/WEBP)."
@@ -257,13 +257,13 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
       </section>
 
       {/* Struktur Pengurus & Penandatangan */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 sm:p-6 shadow-2xs space-y-5">
-        <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-          <Users className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 sm:p-6 shadow-2xs space-y-5">
+        <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+          <Users className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
           <span>Struktur Pengurus DKM &amp; Penandatangan ({activeMembers.length})</span>
         </h3>
 
-        <form onSubmit={handleAddMember} className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-4 space-y-3">
+        <form onSubmit={handleAddMember} className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input
               type="text"
@@ -271,12 +271,12 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
               onChange={(e) => setMemberName(e.target.value)}
               placeholder="Nama lengkap pengurus"
               required
-              className="rounded-xl border border-[#E3DDD0] bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-[#D5DCE4] bg-white px-3 py-2 text-sm"
             />
             <select
               value={memberRole}
               onChange={(e) => setMemberRole(e.target.value as CommitteeRole)}
-              className="rounded-xl border border-[#E3DDD0] bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-[#D5DCE4] bg-white px-3 py-2 text-sm"
             >
               {ROLES.map((r) => (
                 <option key={r} value={r}>
@@ -289,76 +289,76 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
               value={memberPhone}
               onChange={(e) => setMemberPhone(e.target.value)}
               placeholder="No. HP (opsional)"
-              className="rounded-xl border border-[#E3DDD0] bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-[#D5DCE4] bg-white px-3 py-2 text-sm"
             />
             <div className="flex items-center gap-2">
-              <label className="text-xs text-[#53605B]">Urutan TTD:</label>
+              <label className="text-xs text-[#5B6B7C]">Urutan TTD:</label>
               <input
                 type="number"
                 min={1}
                 value={signatureOrder}
                 onChange={(e) => setSignatureOrder(Number(e.target.value) || 1)}
-                className="w-16 rounded-xl border border-[#E3DDD0] bg-white px-2.5 py-2 text-sm tabular-nums"
+                className="w-16 rounded-xl border border-[#D5DCE4] bg-white px-2.5 py-2 text-sm tabular-nums"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1C2421] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1E293B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={isSigner}
                 onChange={(e) => setIsSigner(e.target.checked)}
-                className="rounded border-[#E3DDD0] text-[#0F5C4C]"
+                className="rounded border-[#D5DCE4] text-[#1565C0]"
               />
               <span>Berhak menjadi penandatangan laporan</span>
             </label>
 
             <button
               type="submit"
-              className="rounded-xl bg-[#0F5C4C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B493C] cursor-pointer"
+              className="rounded-xl bg-[#1565C0] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0D47A1] cursor-pointer"
             >
               Tambah Pengurus
             </button>
           </div>
 
           {memberMsg && (
-            <p className="text-xs text-[#0F5C4C] font-medium">{memberMsg}</p>
+            <p className="text-xs text-[#1565C0] font-medium">{memberMsg}</p>
           )}
         </form>
 
         <div className="space-y-2">
           {activeMembers.length === 0 ? (
-            <p className="text-xs text-[#53605B] py-3 text-center">
+            <p className="text-xs text-[#5B6B7C] py-3 text-center">
               Belum ada pengurus DKM terdaftar.
             </p>
           ) : (
             activeMembers.map((m) => (
               <div
                 key={m.id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] px-4 py-3"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[#1C2421]">{m.name}</span>
-                    <span className="rounded-md bg-white border border-[#E3DDD0] px-2 py-0.5 text-[11px] font-semibold text-[#7E5E22]">
+                    <span className="text-sm font-semibold text-[#1E293B]">{m.name}</span>
+                    <span className="rounded-md bg-white border border-[#D5DCE4] px-2 py-0.5 text-[11px] font-semibold text-[#1565C0]">
                       {m.role}
                     </span>
                     {m.isSigner && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#0F5C4C]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0F5C4C]">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#1565C0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#1565C0]">
                         <PenTool className="h-3 w-3" aria-hidden="true" />
                         Penandatangan #{m.signatureOrder}
                       </span>
                     )}
                   </div>
-                  {m.phone && <p className="text-xs text-[#53605B] mt-0.5">{m.phone}</p>}
+                  {m.phone && <p className="text-xs text-[#5B6B7C] mt-0.5">{m.phone}</p>}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => void softDeleteCommitteeMember(m.id)}
                   aria-label={`Hapus ${m.name}`}
-                  className="rounded-lg p-1.5 text-[#53605B] hover:bg-red-50 hover:text-red-700 cursor-pointer"
+                  className="rounded-lg p-1.5 text-[#5B6B7C] hover:bg-red-50 hover:text-red-700 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -369,14 +369,14 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
       </section>
 
       {/* Pengaturan Tampilan Splash Screen */}
-      <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-5 sm:p-6 space-y-3">
+      <section className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-5 sm:p-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
               <span>Splash Screen Pembuka (Makkah &amp; Madinah)</span>
             </h3>
-            <p className="mt-1 text-xs text-[#53605B]">
+            <p className="mt-1 text-xs text-[#5B6B7C]">
               Tampil satu kali per sesi saat aplikasi dibuka dengan nama masjid dinamis.
             </p>
           </div>
@@ -385,15 +385,15 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
             <button
               type="button"
               onClick={onPreviewSplash}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#B68D40]/60 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F5C4C] hover:bg-[#FAF8F3] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#1976D2]/60 bg-white px-3.5 py-2 text-xs font-semibold text-[#1565C0] hover:bg-[#F6F8FB] cursor-pointer"
             >
-              <Eye className="h-3.5 w-3.5 text-[#7E5E22]" aria-hidden="true" />
+              <Eye className="h-3.5 w-3.5 text-[#1565C0]" aria-hidden="true" />
               <span>Lihat Preview Splash Screen</span>
             </button>
           )}
         </div>
 
-        <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#1C2421] cursor-pointer pt-1">
+        <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#1E293B] cursor-pointer pt-1">
           <input
             type="checkbox"
             checked={splashOn}
@@ -402,7 +402,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
               setSplashOn(next);
               setSplashEnabled(next);
             }}
-            className="rounded border-[#E3DDD0] text-[#0F5C4C]"
+            className="rounded border-[#D5DCE4] text-[#1565C0]"
           />
           <span>Tampilkan Splash Screen saat membuka aplikasi</span>
         </label>

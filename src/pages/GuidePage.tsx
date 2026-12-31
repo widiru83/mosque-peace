@@ -16,16 +16,16 @@ export function GuidePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#7E5E22]">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1565C0]">
           <Globe className="h-4 w-4" aria-hidden="true" />
           <span>Bahasa Panduan / Guide Language:</span>
         </div>
-        <div className="inline-flex rounded-xl bg-[#F2EFE9] border border-[#E3DDD0] p-1">
+        <div className="inline-flex rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-1">
           <button
             type="button"
             onClick={() => handleLanguageChange('id')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              lang === 'id' ? 'bg-[#0F5C4C] text-white' : 'text-[#1C2421]'
+              lang === 'id' ? 'bg-[#1565C0] text-white' : 'text-[#1E293B]'
             }`}
           >
             Bahasa Indonesia
@@ -34,7 +34,7 @@ export function GuidePage() {
             type="button"
             onClick={() => handleLanguageChange('en')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              lang === 'en' ? 'bg-[#0F5C4C] text-white' : 'text-[#1C2421]'
+              lang === 'en' ? 'bg-[#1565C0] text-white' : 'text-[#1E293B]'
             }`}
           >
             English
@@ -48,13 +48,13 @@ export function GuidePage() {
         {copy.sections.map((section) => (
           <article
             key={section.title}
-            className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-3"
+            className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-3"
           >
-            <h3 className="text-sm font-bold text-[#0F5C4C] flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#B68D40] shrink-0" aria-hidden="true" />
+            <h3 className="text-sm font-bold text-[#1565C0] flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-[#1976D2] shrink-0" aria-hidden="true" />
               <span>{section.title}</span>
             </h3>
-            <ul className="space-y-2 text-xs leading-relaxed text-[#53605B] list-disc pl-4">
+            <ul className="space-y-2 text-xs leading-relaxed text-[#5B6B7C] list-disc pl-4">
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -63,11 +63,11 @@ export function GuidePage() {
         ))}
       </div>
 
-      <section className="rounded-2xl bg-[#F2EFE9] border border-[#B68D40]/45 p-5 flex items-start gap-3">
-        <ShieldAlert className="h-5 w-5 text-[#7E5E22] shrink-0 mt-0.5" aria-hidden="true" />
+      <section className="rounded-xl bg-[#ECEFF4] border border-[#1976D2]/45 p-5 flex items-start gap-3">
+        <ShieldAlert className="h-5 w-5 text-[#1565C0] shrink-0 mt-0.5" aria-hidden="true" />
         <div>
-          <h3 className="text-sm font-bold text-[#1C2421]">{copy.transparencyTitle}</h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#53605B]">{copy.transparencyBody}</p>
+          <h3 className="text-sm font-bold text-[#1E293B]">{copy.transparencyTitle}</h3>
+          <p className="mt-1 text-xs leading-relaxed text-[#5B6B7C]">{copy.transparencyBody}</p>
         </div>
       </section>
     </div>

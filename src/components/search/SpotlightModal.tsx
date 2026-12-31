@@ -181,13 +181,13 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
   }
 
   function renderIcon(kind: SpotlightItem['kind'], id: string) {
-    if (id === 'act-transfer') return <ArrowLeftRight className="h-4 w-4 text-[#7E5E22]" />;
-    if (id === 'act-jumat') return <FileText className="h-4 w-4 text-[#7E5E22]" />;
-    if (kind === 'action') return <PlusCircle className="h-4 w-4 text-[#0F5C4C]" />;
-    if (kind === 'tx') return <BookOpenText className="h-4 w-4 text-[#0F5C4C]" />;
-    if (kind === 'activity') return <CalendarHeart className="h-4 w-4 text-[#7E5E22]" />;
-    if (kind === 'member') return <Users className="h-4 w-4 text-[#0F5C4C]" />;
-    return <ArrowRight className="h-4 w-4 text-[#7E5E22]" />;
+    if (id === 'act-transfer') return <ArrowLeftRight className="h-4 w-4 text-[#1565C0]" />;
+    if (id === 'act-jumat') return <FileText className="h-4 w-4 text-[#1565C0]" />;
+    if (kind === 'action') return <PlusCircle className="h-4 w-4 text-[#1565C0]" />;
+    if (kind === 'tx') return <BookOpenText className="h-4 w-4 text-[#1565C0]" />;
+    if (kind === 'activity') return <CalendarHeart className="h-4 w-4 text-[#1565C0]" />;
+    if (kind === 'member') return <Users className="h-4 w-4 text-[#1565C0]" />;
+    return <ArrowRight className="h-4 w-4 text-[#1565C0]" />;
   }
 
   return (
@@ -195,15 +195,15 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Pencarian Cepat Spotlight"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#1C2421]/45 backdrop-blur-xs p-4 pt-16 sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#1E293B]/45 backdrop-blur-xs p-4 pt-16 sm:pt-24"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-[#B68D40]/45 bg-[#FAF8F3] shadow-xl overflow-hidden"
+        className="w-full max-w-xl rounded-xl border border-[#1976D2]/45 bg-[#F6F8FB] shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#E3DDD0] bg-white px-4 py-3.5">
-          <Search className="h-4 w-4 text-[#7E5E22] shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-[#D5DCE4] bg-white px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#1565C0] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -211,21 +211,21 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Cari transaksi, kegiatan, pengurus, atau aksi cepat..."
-            className="flex-1 bg-transparent text-sm text-[#1C2421] placeholder:text-[#53605B]/70 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#1E293B] placeholder:text-[#5B6B7C]/70 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup Spotlight"
-            className="rounded-lg p-1 text-[#53605B] hover:bg-[#F2EFE9] cursor-pointer"
+            className="rounded-lg p-1 text-[#5B6B7C] hover:bg-[#ECEFF4] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <ul className="max-h-80 overflow-y-auto divide-y divide-[#E3DDD0]/60 p-2 space-y-0.5">
+        <ul className="max-h-80 overflow-y-auto divide-y divide-[#D5DCE4]/60 p-2 space-y-0.5">
           {items.length === 0 ? (
-            <li className="px-4 py-8 text-center text-sm text-[#53605B]">
+            <li className="px-4 py-8 text-center text-sm text-[#5B6B7C]">
               Tidak ditemukan hasil untuk "{query}".
             </li>
           ) : (
@@ -238,13 +238,13 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
                     onClick={() => selectItem(item)}
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-                      isActive ? 'bg-[#0F5C4C] text-white' : 'hover:bg-[#F2EFE9] text-[#1C2421]'
+                      isActive ? 'bg-[#1565C0] text-white' : 'hover:bg-[#ECEFF4] text-[#1E293B]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                          isActive ? 'bg-white/15 text-white' : 'bg-white border border-[#E3DDD0]'
+                          isActive ? 'bg-white/15 text-white' : 'bg-white border border-[#D5DCE4]'
                         }`}
                       >
                         {renderIcon(item.kind, item.id)}
@@ -253,7 +253,7 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
                         <p className="truncate text-sm font-semibold">{item.title}</p>
                         <p
                           className={`truncate text-xs ${
-                            isActive ? 'text-white/80' : 'text-[#53605B]'
+                            isActive ? 'text-white/80' : 'text-[#5B6B7C]'
                           }`}
                         >
                           {item.subtitle}
@@ -264,7 +264,7 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
                       className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                         isActive
                           ? 'bg-white/15 text-white'
-                          : 'bg-[#F2EFE9] text-[#7E5E22] border border-[#E3DDD0]'
+                          : 'bg-[#ECEFF4] text-[#1565C0] border border-[#D5DCE4]'
                       }`}
                     >
                       {item.group}
@@ -276,9 +276,9 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-[#E3DDD0] bg-[#F2EFE9] px-4 py-2 text-[11px] text-[#53605B]">
+        <div className="flex items-center justify-between border-t border-[#D5DCE4] bg-[#ECEFF4] px-4 py-2 text-[11px] text-[#5B6B7C]">
           <span>Navigasi: ↑ ↓ • Pilih: Enter • Tutup: Esc</span>
-          <span className="font-mono text-[#7E5E22]">⌘K / Ctrl+K</span>
+          <span className="font-mono text-[#1565C0]">⌘K / Ctrl+K</span>
         </div>
       </div>
     </div>

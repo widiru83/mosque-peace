@@ -40,14 +40,14 @@ export function PwaStatusBanner() {
       {needRefresh && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#B68D40]/60 bg-[#0F5C4C] px-4 py-3 text-xs text-white shadow-lg"
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#1976D2]/60 bg-[#1565C0] px-4 py-3 text-xs text-white shadow-lg"
         >
           <span className="font-medium">Pembaruan Mosque Peace tersedia</span>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => void updateServiceWorker(true)}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#FAF8F3] px-2.5 py-1.5 font-semibold text-[#0F5C4C] hover:bg-white cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#F6F8FB] px-2.5 py-1.5 font-semibold text-[#1565C0] hover:bg-white cursor-pointer"
             >
               <RefreshCw className="h-3 w-3" aria-hidden="true" />
               <span>Muat ulang</span>

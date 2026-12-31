@@ -151,10 +151,10 @@ export function App() {
 
   if (initError) {
     return (
-      <main className="min-h-screen bg-[#FAF8F3] text-[#1C2421] flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl bg-white border border-[#E3DDD0] p-6 text-center">
-          <h1 className="text-lg font-bold text-[#1C2421]">Gagal Membuka Database Lokal</h1>
-          <p className="mt-2 text-sm text-[#53605B]">{initError}</p>
+      <main className="min-h-screen bg-[#F6F8FB] text-[#1E293B] flex items-center justify-center p-6">
+        <div className="max-w-md rounded-xl bg-white border border-[#D5DCE4] p-6 text-center">
+          <h1 className="text-lg font-bold text-[#1E293B]">Gagal Membuka Database Lokal</h1>
+          <p className="mt-2 text-sm text-[#5B6B7C]">{initError}</p>
         </div>
       </main>
     );
@@ -162,10 +162,10 @@ export function App() {
 
   if (!ready) {
     return (
-      <main className="min-h-screen bg-[#FAF8F3] text-[#1C2421] flex items-center justify-center p-6">
+      <main className="min-h-screen bg-[#F6F8FB] text-[#1E293B] flex items-center justify-center p-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto h-8 w-8 rounded-full border-2 border-[#0F5C4C] border-t-transparent animate-spin" />
-          <p className="text-sm font-medium text-[#53605B]">Menyiapkan Mosque Peace...</p>
+          <div className="mx-auto h-8 w-8 rounded-full border-2 border-[#1565C0] border-t-transparent animate-spin" />
+          <p className="text-sm font-medium text-[#5B6B7C]">Menyiapkan Mosque Peace...</p>
         </div>
       </main>
     );

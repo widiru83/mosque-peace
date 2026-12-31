@@ -18,8 +18,8 @@ export default defineConfig({
         scope: '/mosque-peace/',
         start_url: '/mosque-peace/',
         display: 'standalone',
-        theme_color: '#0F5C4C',
-        background_color: '#FAF8F3',
+        theme_color: '#1565C0',
+        background_color: '#ECEFF4',
         icons: [
           {
             src: '/mosque-peace/pwa-192x192.png',

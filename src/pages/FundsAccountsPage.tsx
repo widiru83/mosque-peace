@@ -24,24 +24,24 @@ export function FundsAccountsPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-3">
-          <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-            <Wallet className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+        <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-3">
+          <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+            <Wallet className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             Kantong Dana
           </h3>
           <div className="space-y-2.5">
             {activeFunds.map((fund) => (
               <div
                 key={fund.id}
-                className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3.5 flex items-center justify-between gap-3"
+                className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3.5 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#1C2421]">{fund.name}</p>
+                  <p className="text-sm font-semibold text-[#1E293B]">{fund.name}</p>
                   {fund.description && (
-                    <p className="mt-0.5 text-xs text-[#53605B]">{fund.description}</p>
+                    <p className="mt-0.5 text-xs text-[#5B6B7C]">{fund.description}</p>
                   )}
                 </div>
-                <span className="shrink-0 text-sm font-bold text-[#0F5C4C] tabular-nums">
+                <span className="shrink-0 text-sm font-bold text-[#1565C0] tabular-nums">
                   {formatRupiah(summary.fundBalances[fund.id] ?? 0)}
                 </span>
               </div>
@@ -49,24 +49,24 @@ export function FundsAccountsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-3">
-          <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-            <Landmark className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+        <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-3">
+          <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+            <Landmark className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
             Akun Kas
           </h3>
           <div className="space-y-2.5">
             {activeAccounts.map((acc) => (
               <div
                 key={acc.id}
-                className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-3.5 flex items-center justify-between gap-3"
+                className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-3.5 flex items-center justify-between gap-3"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#1C2421]">{acc.name}</p>
-                  <p className="mt-0.5 text-xs text-[#7E5E22] uppercase tracking-wide">
+                  <p className="text-sm font-semibold text-[#1E293B]">{acc.name}</p>
+                  <p className="mt-0.5 text-xs text-[#1565C0] uppercase tracking-wide">
                     Tipe: {acc.type}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-bold text-[#0F5C4C] tabular-nums">
+                <span className="shrink-0 text-sm font-bold text-[#1565C0] tabular-nums">
                   {formatRupiah(summary.accountBalances[acc.id] ?? 0)}
                 </span>
               </div>

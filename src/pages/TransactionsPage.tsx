@@ -198,7 +198,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
       />
 
       {/* Form Catat Transaksi */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 sm:p-6 shadow-2xs space-y-5">
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -221,8 +221,8 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                 }}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F5C4C] text-white'
-                    : 'bg-[#F2EFE9] text-[#1C2421] border border-[#E3DDD0] hover:bg-[#FAF8F3]'
+                    ? 'bg-[#1565C0] text-white'
+                    : 'bg-[#ECEFF4] text-[#1E293B] border border-[#D5DCE4] hover:bg-[#F6F8FB]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -248,7 +248,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="tx-date" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-date" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Tanggal
               </label>
               <input
@@ -257,12 +257,12 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="tx-amount" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-amount" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Nominal (Rupiah)
               </label>
               <RupiahInput
@@ -275,7 +275,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             </div>
 
             <div>
-              <label htmlFor="tx-category" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-category" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Kategori
               </label>
               <input
@@ -284,20 +284,20 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 required
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
 
             {txType !== 'transfer' && (
               <div>
-                <label htmlFor="tx-fund" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+                <label htmlFor="tx-fund" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                   Kantong Dana
                 </label>
                 <select
                   id="tx-fund"
                   value={fundId}
                   onChange={(e) => setFundId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
                 >
                   {activeFunds.map((f) => (
                     <option key={f.id} value={f.id}>
@@ -309,14 +309,14 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             )}
 
             <div>
-              <label htmlFor="tx-account" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-account" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 {txType === 'transfer' ? 'Dari Akun Kas' : 'Akun Kas'}
               </label>
               <select
                 id="tx-account"
                 value={accountId}
                 onChange={(e) => setAccountId(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               >
                 {activeAccounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -328,14 +328,14 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
 
             {txType === 'transfer' && (
               <div>
-                <label htmlFor="tx-to-account" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+                <label htmlFor="tx-to-account" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                   Ke Akun Kas Tujuan
                 </label>
                 <select
                   id="tx-to-account"
                   value={toAccountId}
                   onChange={(e) => setToAccountId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
                 >
                   {activeAccounts.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -348,14 +348,14 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
 
             {txType !== 'transfer' && (
               <div>
-                <label htmlFor="tx-activity" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+                <label htmlFor="tx-activity" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                   Tautkan Kegiatan (Opsional)
                 </label>
                 <select
                   id="tx-activity"
                   value={activityId}
                   onChange={(e) => setActivityId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
                 >
                   <option value="">-- Umum (Tidak terikat kegiatan) --</option>
                   {activeActivities.map((act) => (
@@ -368,7 +368,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             )}
 
             <div>
-              <label htmlFor="tx-pic" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-pic" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 Penanggung Jawab (PIC)
               </label>
               <input
@@ -376,12 +376,12 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                 type="text"
                 value={picName}
                 onChange={(e) => setPicName(e.target.value)}
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="tx-receipt-no" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+              <label htmlFor="tx-receipt-no" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                 No. Kwitansi (Otomatis jika kosong)
               </label>
               <input
@@ -390,13 +390,13 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                 value={receiptNumber}
                 onChange={(e) => setReceiptNumber(e.target.value)}
                 placeholder="MP-YYYYMMDD-XXX"
-                className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="tx-notes" className="block text-xs font-semibold text-[#1C2421] mb-1.5">
+            <label htmlFor="tx-notes" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
               Catatan
             </label>
             <input
@@ -405,11 +405,11 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Keterangan tambahan transaksi..."
-              className="w-full rounded-xl border border-[#E3DDD0] bg-white px-3.5 py-2.5 text-sm text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+              className="w-full rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
             />
           </div>
 
-          <div className="rounded-xl bg-[#FAF8F3] border border-[#E3DDD0] p-4 space-y-2">
+          <div className="rounded-xl bg-[#F6F8FB] border border-[#D5DCE4] p-4 space-y-2">
             <MediaAttachmentPicker
               label="Lampiran Nota / Bukti Transaksi (Opsional)"
               helperText="Disimpan terpisah sebagai bukti transaksi (receipt). Maksimal 5 MB (JPG/PNG/WEBP)."
@@ -417,7 +417,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
               disabled={isFormMonthLocked}
             />
             {pendingReceiptFile && (
-              <p className="text-xs text-[#0F5C4C] font-medium flex items-center gap-1.5">
+              <p className="text-xs text-[#1565C0] font-medium flex items-center gap-1.5">
                 <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   Siap dilampirkan: {pendingReceiptFile.name} (
@@ -435,7 +435,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
           )}
 
           {formSuccess && (
-            <div className="flex items-center gap-2 rounded-xl bg-[#0F5C4C]/10 border border-[#0F5C4C]/30 px-3.5 py-2.5 text-xs text-[#0F5C4C] font-medium">
+            <div className="flex items-center gap-2 rounded-xl bg-[#1565C0]/10 border border-[#1565C0]/30 px-3.5 py-2.5 text-xs text-[#1565C0] font-medium">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{formSuccess}</span>
             </div>
@@ -445,7 +445,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             <button
               type="submit"
               disabled={submitting || isFormMonthLocked}
-              className="rounded-xl bg-[#0F5C4C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0B493C] disabled:opacity-50 transition-colors cursor-pointer"
+              className="rounded-xl bg-[#1565C0] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {submitting ? 'Menyimpan...' : 'Simpan Transaksi'}
             </button>
@@ -454,10 +454,10 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
       </section>
 
       {/* Kontrol Periode & Filter Riwayat */}
-      <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <section className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <label htmlFor="filter-month" className="block text-[11px] font-semibold text-[#53605B]">
+            <label htmlFor="filter-month" className="block text-[11px] font-semibold text-[#5B6B7C]">
               Periode Bulan
             </label>
             <input
@@ -465,16 +465,16 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
               type="month"
               value={filterMonth}
               onChange={(e) => setFilterMonth(e.target.value)}
-              className="mt-1 rounded-xl border border-[#E3DDD0] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C2421]"
+              className="mt-1 rounded-xl border border-[#D5DCE4] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E293B]"
             />
           </div>
 
-          <label className="mt-4 inline-flex items-center gap-2 text-xs text-[#1C2421] cursor-pointer">
+          <label className="mt-4 inline-flex items-center gap-2 text-xs text-[#1E293B] cursor-pointer">
             <input
               type="checkbox"
               checked={showVoided}
               onChange={(e) => setShowVoided(e.target.checked)}
-              className="rounded border-[#E3DDD0] text-[#0F5C4C]"
+              className="rounded border-[#D5DCE4] text-[#1565C0]"
             />
             <span>Tampilkan transaksi void</span>
           </label>
@@ -486,7 +486,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
             isFilterMonthLocked
               ? 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200'
-              : 'bg-white border-[#B68D40]/60 text-[#0F5C4C] hover:bg-[#FAF8F3]'
+              : 'bg-white border-[#1976D2]/60 text-[#1565C0] hover:bg-[#F6F8FB]'
           }`}
         >
           {isFilterMonthLocked ? (
@@ -496,7 +496,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             </>
           ) : (
             <>
-              <Lock className="h-3.5 w-3.5 text-[#7E5E22]" aria-hidden="true" />
+              <Lock className="h-3.5 w-3.5 text-[#1565C0]" aria-hidden="true" />
               <span>Kunci Bulan {filterMonth}</span>
             </>
           )}
@@ -512,11 +512,11 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
 
       {/* Dialog Void Transaksi */}
       {voidTarget && (
-        <div className="rounded-2xl bg-amber-50 border border-amber-300 p-5 space-y-3">
-          <h3 className="text-sm font-bold text-[#1C2421]">
+        <div className="rounded-xl bg-amber-50 border border-amber-300 p-5 space-y-3">
+          <h3 className="text-sm font-bold text-[#1E293B]">
             Batalkan (Void) Transaksi {voidTarget.receiptNumber}
           </h3>
-          <p className="text-xs text-[#53605B]">
+          <p className="text-xs text-[#5B6B7C]">
             Transaksi {voidTarget.category} sebesar{' '}
             <strong className="tabular-nums">{formatRupiah(voidTarget.amount)}</strong> akan ditandai{' '}
             <code>void</code> dan dikeluarkan dari saldo, namun tetap tercatat di riwayat &amp; log audit.
@@ -528,7 +528,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
               onChange={(e) => setVoidReason(e.target.value)}
               placeholder="Alasan pembatalan wajib diisi..."
               required
-              className="flex-1 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs text-[#1C2421]"
+              className="flex-1 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs text-[#1E293B]"
             />
             <div className="flex gap-2">
               <button
@@ -543,7 +543,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                   setVoidTarget(null);
                   setVoidReason('');
                 }}
-                className="rounded-xl bg-white border border-[#E3DDD0] px-4 py-2 text-xs font-semibold text-[#1C2421] cursor-pointer"
+                className="rounded-xl bg-white border border-[#D5DCE4] px-4 py-2 text-xs font-semibold text-[#1E293B] cursor-pointer"
               >
                 Batal
               </button>
@@ -553,13 +553,13 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
       )}
 
       {/* Riwayat Transaksi */}
-      <section className="rounded-2xl bg-white border border-[#E3DDD0] p-5 shadow-2xs space-y-3">
-        <h3 className="text-sm font-semibold text-[#1C2421]">
+      <section className="rounded-xl bg-white border border-[#D5DCE4] p-5 shadow-2xs space-y-3">
+        <h3 className="text-sm font-semibold text-[#1E293B]">
           Riwayat Transaksi ({filteredTransactions.length})
         </h3>
 
         {filteredTransactions.length === 0 ? (
-          <p className="py-6 text-center text-xs text-[#53605B]">
+          <p className="py-6 text-center text-xs text-[#5B6B7C]">
             Belum ada transaksi pada periode {filterMonth}.
           </p>
         ) : (
@@ -574,15 +574,15 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                   key={tx.id}
                   className={`rounded-xl border p-4 transition-opacity ${
                     isVoid
-                      ? 'bg-[#F2EFE9]/70 border-[#E3DDD0] opacity-65'
-                      : 'bg-[#FAF8F3] border-[#E3DDD0]'
+                      ? 'bg-[#ECEFF4]/70 border-[#D5DCE4] opacity-65'
+                      : 'bg-[#F6F8FB] border-[#D5DCE4]'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-mono text-[#53605B]">{tx.date}</span>
-                        <span className="rounded-md bg-white border border-[#E3DDD0] px-2 py-0.5 text-[11px] font-semibold text-[#7E5E22]">
+                        <span className="text-xs font-mono text-[#5B6B7C]">{tx.date}</span>
+                        <span className="rounded-md bg-white border border-[#D5DCE4] px-2 py-0.5 text-[11px] font-semibold text-[#1565C0]">
                           {tx.type === 'income'
                             ? 'Pemasukan'
                             : tx.type === 'expense'
@@ -594,20 +594,20 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                             VOID
                           </span>
                         )}
-                        <span className="text-[11px] font-mono text-[#53605B]">
+                        <span className="text-[11px] font-mono text-[#5B6B7C]">
                           {tx.receiptNumber}
                         </span>
                       </div>
 
-                      <p className="text-sm font-semibold text-[#1C2421]">{tx.category}</p>
-                      <p className="text-xs text-[#53605B]">
+                      <p className="text-sm font-semibold text-[#1E293B]">{tx.category}</p>
+                      <p className="text-xs text-[#5B6B7C]">
                         {tx.type === 'transfer'
                           ? `${accountMap.get(tx.accountId) ?? '-'} → ${accountMap.get(tx.toAccountId ?? '') ?? '-'}`
                           : `${fundMap.get(tx.fundId) ?? '-'} • ${accountMap.get(tx.accountId) ?? '-'}`}
                         {' • PIC: '}
                         {tx.picName}
                       </p>
-                      {tx.notes && <p className="text-xs text-[#53605B] italic">{tx.notes}</p>}
+                      {tx.notes && <p className="text-xs text-[#5B6B7C] italic">{tx.notes}</p>}
                       {isVoid && tx.voidReason && (
                         <p className="text-xs text-red-700 font-medium">
                           Alasan void: {tx.voidReason}
@@ -619,12 +619,12 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                       <span
                         className={`text-base font-bold tabular-nums ${
                           isVoid
-                            ? 'line-through text-[#53605B]'
+                            ? 'line-through text-[#5B6B7C]'
                             : tx.type === 'income'
-                              ? 'text-[#0F5C4C]'
+                              ? 'text-[#1565C0]'
                               : tx.type === 'expense'
                                 ? 'text-red-700'
-                                : 'text-[#7E5E22]'
+                                : 'text-[#1565C0]'
                         }`}
                       >
                         {tx.type === 'expense' ? '-' : tx.type === 'income' ? '+' : ''}
@@ -639,7 +639,7 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
                             setActionError(null);
                             setVoidTarget(tx);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E3DDD0] bg-white px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#D5DCE4] bg-white px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40 cursor-pointer"
                         >
                           <Ban className="h-3 w-3" aria-hidden="true" />
                           <span>Void</span>
@@ -668,19 +668,19 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
       </section>
 
       {/* Log Audit Terbaru */}
-      <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-5 space-y-3">
-        <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
-          <History className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+      <section className="rounded-xl bg-[#ECEFF4] border border-[#D5DCE4] p-5 space-y-3">
+        <h3 className="text-sm font-semibold text-[#1E293B] flex items-center gap-2">
+          <History className="h-4 w-4 text-[#1565C0]" aria-hidden="true" />
           <span>Jejak Audit Terbaru ({auditLogs.length})</span>
         </h3>
-        <ul className="space-y-1.5 text-xs text-[#53605B]">
+        <ul className="space-y-1.5 text-xs text-[#5B6B7C]">
           {auditLogs.map((log) => (
             <li
               key={log.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white border border-[#E3DDD0] px-3 py-2"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white border border-[#D5DCE4] px-3 py-2"
             >
-              <span className="text-[#1C2421]">{log.summary}</span>
-              <span className="font-mono text-[10px] text-[#7E5E22]">
+              <span className="text-[#1E293B]">{log.summary}</span>
+              <span className="font-mono text-[10px] text-[#1565C0]">
                 {log.action} • {log.createdAt.slice(0, 16).replace('T', ' ')}
               </span>
             </li>

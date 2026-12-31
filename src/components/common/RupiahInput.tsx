@@ -33,7 +33,7 @@ export function RupiahInput({
 
   return (
     <div className={`relative flex items-center ${className}`}>
-      <span className="pointer-events-none absolute left-3.5 text-sm font-semibold text-[#7E5E22]">
+      <span className="pointer-events-none absolute left-3.5 text-sm font-semibold text-[#1565C0]">
         Rp
       </span>
       <input
@@ -46,7 +46,7 @@ export function RupiahInput({
         placeholder={placeholder}
         disabled={disabled}
         required={required}
-        className="w-full rounded-xl border border-[#E3DDD0] bg-white pl-10 pr-3.5 py-2.5 text-sm font-semibold text-[#1C2421] tabular-nums placeholder:font-normal placeholder:text-[#53605B]/60 focus:border-[#0F5C4C] focus:outline-none focus:ring-2 focus:ring-[#0F5C4C]/20 disabled:bg-[#F2EFE9] disabled:text-[#53605B]"
+        className="w-full rounded-xl border border-[#D5DCE4] bg-white pl-10 pr-3.5 py-2.5 text-sm font-semibold text-[#1E293B] tabular-nums placeholder:font-normal placeholder:text-[#5B6B7C]/60 focus:border-[#1565C0] focus:outline-none focus:ring-2 focus:ring-[#1565C0]/20 disabled:bg-[#ECEFF4] disabled:text-[#5B6B7C]"
       />
     </div>
   );

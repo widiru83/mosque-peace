@@ -43,15 +43,15 @@ export function PinLockOverlay({ mosqueName, onUnlocked }: PinLockOverlayProps) 
   }
 
   return (
-    <main className="fixed inset-0 z-50 bg-[#FAF8F3] text-[#1C2421] flex items-center justify-center p-4">
-      <section className="w-full max-w-sm rounded-2xl border border-[#B68D40]/50 bg-white p-6 sm:p-7 shadow-lg space-y-5">
+    <main className="fixed inset-0 z-50 bg-[#F6F8FB] text-[#1E293B] flex items-center justify-center p-4">
+      <section className="w-full max-w-sm rounded-xl border border-[#1976D2]/50 bg-white p-6 sm:p-7 shadow-lg space-y-5">
         <div className="flex flex-col items-center text-center">
           <MosqueDomeBadge className="h-12 w-12" />
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#7E5E22]">
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#1565C0]">
             Aplikasi Terkunci
           </p>
-          <h1 className="mt-1 text-lg font-bold text-[#1C2421]">{mosqueName}</h1>
-          <p className="mt-1 text-xs text-[#53605B]">
+          <h1 className="mt-1 text-lg font-bold text-[#1E293B]">{mosqueName}</h1>
+          <p className="mt-1 text-xs text-[#5B6B7C]">
             {mode === 'pin'
               ? 'Masukkan PIN 6 digit untuk membuka data masjid.'
               : 'Masukkan Recovery Code sekali pakai untuk membuka & mereset PIN.'}
@@ -73,7 +73,7 @@ export function PinLockOverlay({ mosqueName, onUnlocked }: PinLockOverlayProps) 
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="••••••"
-                className="w-full rounded-xl border border-[#E3DDD0] bg-[#FAF8F3] px-4 py-3 text-center text-xl font-bold tracking-[0.5em] text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-[#F6F8FB] px-4 py-3 text-center text-xl font-bold tracking-[0.5em] text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
           ) : (
@@ -88,7 +88,7 @@ export function PinLockOverlay({ mosqueName, onUnlocked }: PinLockOverlayProps) 
                 value={recoveryCode}
                 onChange={(e) => setRecoveryCode(e.target.value.toUpperCase())}
                 placeholder="MP-XXXX-XXXX-XXXX"
-                className="w-full rounded-xl border border-[#E3DDD0] bg-[#FAF8F3] px-4 py-3 text-center font-mono text-sm font-bold text-[#1C2421] focus:border-[#0F5C4C] focus:outline-none"
+                className="w-full rounded-xl border border-[#D5DCE4] bg-[#F6F8FB] px-4 py-3 text-center font-mono text-sm font-bold text-[#1E293B] focus:border-[#1565C0] focus:outline-none"
               />
             </div>
           )}
@@ -103,7 +103,7 @@ export function PinLockOverlay({ mosqueName, onUnlocked }: PinLockOverlayProps) 
           <button
             type="submit"
             disabled={busy || (mode === 'pin' ? pin.length !== 6 : !recoveryCode.trim())}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F5C4C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B493C] disabled:opacity-50 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 cursor-pointer"
           >
             {mode === 'pin' ? (
               <Lock className="h-4 w-4" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function PinLockOverlay({ mosqueName, onUnlocked }: PinLockOverlayProps) 
               setError(null);
               setMode((m) => (m === 'pin' ? 'recovery' : 'pin'));
             }}
-            className="text-xs font-semibold text-[#7E5E22] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#1565C0] hover:underline cursor-pointer"
           >
             {mode === 'pin' ? 'Lupa PIN? Gunakan Recovery Code' : 'Kembali ke input PIN'}
           </button>
