@@ -112,14 +112,18 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
 
     const activityItems: SpotlightItem[] = activities
       .filter((a) => !a.deletedAt)
-      .map((a) => ({
-        id: `actv-${a.id}`,
-        group: 'Kegiatan',
-        title: a.title,
-        subtitle: `${a.type === 'routine' ? 'Rutin' : 'Event Khusus'} • ${a.category} • ${a.status}`,
-        to: '/kegiatan',
-        kind: 'activity',
-      }));
+      .map((a) => {
+        const timePart = a.startTime ? ` • ${a.startTime}` : '';
+        const locPart = a.location ? ` • ${a.location}` : '';
+        return {
+          id: `actv-${a.id}`,
+          group: 'Kegiatan',
+          title: a.title,
+          subtitle: `${a.type === 'routine' ? 'Rutin' : 'Event Khusus'} • ${a.startDate}${timePart}${locPart}`,
+          to: `/kegiatan?activityId=${a.id}`,
+          kind: 'activity',
+        };
+      });
 
     const memberItems: SpotlightItem[] = members
       .filter((m) => !m.deletedAt)

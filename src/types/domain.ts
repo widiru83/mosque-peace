@@ -60,6 +60,14 @@ export interface Account extends SyncMetadata {
 
 export type ActivityType = 'routine' | 'event';
 export type ActivityStatus = 'planned' | 'ongoing' | 'completed' | 'cancelled';
+export type RecurrenceFrequency = 'none' | 'daily' | 'weekly' | 'monthly';
+
+export interface ActivityRecurrence {
+  frequency: RecurrenceFrequency;
+  daysOfWeek?: number[]; // 0=Sun .. 6=Sat
+  dayOfMonth?: number; // 1..31
+  untilDate?: string; // YYYY-MM-DD
+}
 
 export interface Activity extends SyncMetadata {
   type: ActivityType;
@@ -69,6 +77,12 @@ export interface Activity extends SyncMetadata {
   status: ActivityStatus;
   startDate: string; // YYYY-MM-DD or ISO UTC
   endDate?: string | null;
+  startTime?: string; // HH:mm
+  endTime?: string; // HH:mm
+  isAllDay?: boolean;
+  location?: string;
+  picName?: string;
+  recurrence?: ActivityRecurrence;
   description?: string;
 }
 

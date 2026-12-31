@@ -9,6 +9,7 @@ import {
 } from '../services/profileService';
 import { saveMediaFile, softDeleteMediaFile } from '../services/mediaService';
 import { isSplashEnabled, setSplashEnabled } from '../config/splash';
+import { isReadOnlyMode, setReadOnlyMode } from '../security/readOnlyMode';
 import type { CommitteeRole } from '../types/domain';
 import { PageHeader } from '../components/layout/PageHeader';
 import { MediaAttachmentPicker } from '../components/common/MediaAttachmentPicker';
@@ -57,6 +58,7 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
   const [signatureOrder, setSignatureOrder] = useState(1);
   const [memberMsg, setMemberMsg] = useState<string | null>(null);
   const [splashOn, setSplashOn] = useState(() => isSplashEnabled());
+  const [readOnlyOn, setReadOnlyOn] = useState(() => isReadOnlyMode());
 
   useEffect(() => {
     if (!profile) return;
@@ -406,6 +408,24 @@ export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
           />
           <span>Tampilkan Splash Screen saat membuka aplikasi</span>
         </label>
+
+        <div className="pt-2 border-t border-[#D5DCE4]">
+          <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#1E293B] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={readOnlyOn}
+              onChange={(e) => {
+                const next = e.target.checked;
+                setReadOnlyOn(next);
+                setReadOnlyMode(next);
+              }}
+              className="rounded border-[#D5DCE4] text-[#1565C0]"
+            />
+            <span>
+              Mode Pengawas / Read-Only (nonaktifkan edit kegiatan, tetap dapat membuat Undangan &amp; Laporan)
+            </span>
+          </label>
+        </div>
       </section>
     </div>
   );

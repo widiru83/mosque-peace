@@ -6,7 +6,12 @@ import {
   createSyncMetadata,
   markTombstone,
 } from '../db/syncHelpers';
-import type { Activity, ActivityStatus, ActivityType } from '../types/domain';
+import type {
+  Activity,
+  ActivityRecurrence,
+  ActivityStatus,
+  ActivityType,
+} from '../types/domain';
 
 export const ROUTINE_CATEGORIES = [
   'Kajian Subuh',
@@ -33,6 +38,12 @@ export interface SaveActivityInput {
   status: ActivityStatus;
   startDate: string;
   endDate?: string | null;
+  startTime?: string;
+  endTime?: string;
+  isAllDay?: boolean;
+  location?: string;
+  picName?: string;
+  recurrence?: ActivityRecurrence;
   description?: string;
 }
 
@@ -45,6 +56,13 @@ export async function saveActivity(
   }
   const budgetTarget = assertIntegerRupiah(input.budgetTarget);
   const deviceId = await getLocalDeviceId();
+
+  const normalizedRecurrence: ActivityRecurrence | undefined =
+    input.recurrence && input.recurrence.frequency !== 'none'
+      ? input.recurrence
+      : input.recurrence?.frequency === 'none'
+        ? { frequency: 'none' }
+        : undefined;
 
   return db.transaction('rw', [db.activities, db.auditLogs], async () => {
     if (input.id) {
@@ -61,6 +79,12 @@ export async function saveActivity(
         status: input.status,
         startDate: input.startDate,
         endDate: input.endDate || null,
+        startTime: input.isAllDay ? undefined : input.startTime?.trim() || undefined,
+        endTime: input.isAllDay ? undefined : input.endTime?.trim() || undefined,
+        isAllDay: input.isAllDay ?? (!input.startTime && !input.endTime),
+        location: input.location?.trim() || undefined,
+        picName: input.picName?.trim() || undefined,
+        recurrence: normalizedRecurrence,
         description: input.description?.trim() || '',
       };
       await db.activities.put(updated);
@@ -84,6 +108,12 @@ export async function saveActivity(
       status: input.status,
       startDate: input.startDate,
       endDate: input.endDate || null,
+      startTime: input.isAllDay ? undefined : input.startTime?.trim() || undefined,
+      endTime: input.isAllDay ? undefined : input.endTime?.trim() || undefined,
+      isAllDay: input.isAllDay ?? (!input.startTime && !input.endTime),
+      location: input.location?.trim() || undefined,
+      picName: input.picName?.trim() || undefined,
+      recurrence: normalizedRecurrence,
       description: input.description?.trim() || '',
     };
     await db.activities.add(created);
