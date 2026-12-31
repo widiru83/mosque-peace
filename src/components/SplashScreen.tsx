@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { SPLASH_CONFIG } from '../config/splash';
 import { MosqueDomeBadge } from '../theme/IslamicPattern';
 
@@ -18,6 +18,16 @@ export function SplashScreen({
   const [minElapsed, setMinElapsed] = useState(false);
   const [maxElapsed, setMaxElapsed] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const completedRef = useRef(false);
+
+  const finishSplash = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setLeaving(true);
+    window.setTimeout(() => {
+      onComplete();
+    }, 200);
+  }, [onComplete]);
 
   // Minimum display timer (~1.8s) and hard cap (~2.2s)
   useEffect(() => {
@@ -34,29 +44,19 @@ export function SplashScreen({
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setLeaving(true);
-        window.setTimeout(onComplete, 180);
+        finishSplash();
       }
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onComplete]);
+  }, [finishSplash]);
 
   // Auto-complete when min duration elapsed + DB ready, or when max cap reached
   useEffect(() => {
-    if (leaving) return;
     if ((minElapsed && dbReady) || maxElapsed) {
-      setLeaving(true);
-      const fadeTimer = window.setTimeout(onComplete, 220);
-      return () => window.clearTimeout(fadeTimer);
+      finishSplash();
     }
-  }, [minElapsed, dbReady, maxElapsed, leaving, onComplete]);
-
-  function handleSkip() {
-    if (leaving) return;
-    setLeaving(true);
-    window.setTimeout(onComplete, 150);
-  }
+  }, [minElapsed, dbReady, maxElapsed, finishSplash]);
 
   const subtitle = mosqueName?.trim() || SPLASH_CONFIG.fallbackSubtitle;
 
@@ -65,7 +65,7 @@ export function SplashScreen({
       role="dialog"
       aria-modal="true"
       aria-label="Splash Screen Mosque Peace"
-      onClick={handleSkip}
+      onClick={finishSplash}
       className={`fixed inset-0 z-50 h-dvh w-screen overflow-hidden select-none bg-[#FAF8F3] text-[#1C2421] flex flex-col justify-between cursor-pointer transition-opacity duration-200 ${
         leaving ? 'opacity-0' : 'opacity-100'
       }`}
