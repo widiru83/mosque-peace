@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Plus, Search, ShieldCheck, PanelLeft } from 'lucide-react';
+import { Plus, Search, ShieldCheck } from 'lucide-react';
 import { NAV_GROUPS, PRIMARY_NAV_ITEMS } from './navConfig';
 import { MosqueDomeBadge } from '../../theme/IslamicPattern';
 import { SpotlightModal } from '../search/SpotlightModal';
@@ -40,17 +40,8 @@ export function AppShell({ mosqueName, syncStatus, children }: AppShellProps) {
     <div className="min-h-screen bg-[#ECEFF4] text-[#1E293B] flex flex-col md:flex-row">
       {/* macOS Translucent Source-List Sidebar */}
       <aside className="hidden md:flex md:w-64 lg:w-68 md:flex-col md:fixed md:inset-y-0 bg-[#E5E9F0]/90 backdrop-blur-xl border-r border-[#CFD7E3]">
-        {/* macOS Window Traffic Lights + App Identity */}
-        <div className="px-4 pt-3.5 pb-3 border-b border-[#CFD7E3]">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-[#FF5F56] border border-black/10" />
-              <span className="h-3 w-3 rounded-full bg-[#FFBD2E] border border-black/10" />
-              <span className="h-3 w-3 rounded-full bg-[#27C93F] border border-black/10" />
-            </div>
-            <PanelLeft className="h-3.5 w-3.5 text-[#5B6B7C]" aria-hidden="true" />
-          </div>
-
+        {/* App Identity */}
+        <div className="px-4 py-3.5 border-b border-[#CFD7E3]">
           <div className="flex items-center gap-2.5">
             <MosqueDomeBadge className="h-9 w-9 shrink-0" />
             <div className="min-w-0">
