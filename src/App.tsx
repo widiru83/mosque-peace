@@ -6,11 +6,7 @@ import { DomainGuardScreen } from './security/DomainGuardScreen';
 import { getPinConfig } from './security/pinLockService';
 import { PinLockOverlay } from './components/security/PinLockOverlay';
 import { SplashScreen } from './components/SplashScreen';
-import {
-  hasSeenSplashThisSession,
-  isSplashEnabled,
-  markSplashSeenThisSession,
-} from './config/splash';
+import { isSplashEnabled } from './config/splash';
 import { ensureDatabaseSeeded } from './db/seed';
 import { db } from './db/database';
 import { AppShell } from './components/layout/AppShell';
@@ -104,7 +100,7 @@ export function App() {
   const [initError, setInitError] = useState<string | null>(null);
   const [splashMosqueName, setSplashMosqueName] = useState<string | null>(null);
   const [showSplash, setShowSplash] = useState(
-    () => domainCheck.allowed && isSplashEnabled() && !hasSeenSplashThisSession(),
+    () => domainCheck.allowed && isSplashEnabled(),
   );
   const [previewSplash, setPreviewSplash] = useState(false);
 
@@ -134,7 +130,6 @@ export function App() {
   }, [domainCheck.allowed]);
 
   const handleSplashComplete = useCallback(() => {
-    markSplashSeenThisSession();
     setShowSplash(false);
   }, []);
 
