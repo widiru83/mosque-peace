@@ -40,6 +40,12 @@ export class MosquePeaceDB extends Dexie {
       auditLogs: 'id, entityType, entityId, action, createdAt, updatedAt, deletedAt',
       syncState: 'id, deviceId, updatedAt',
     });
+
+    // Safe additive index upgrade for high-volume cashbook queries
+    this.version(2).stores({
+      transactions:
+        'id, date, type, fundId, accountId, toAccountId, activityId, status, receiptNumber, updatedAt, deletedAt, [date+status], [fundId+date]',
+    });
   }
 }
 
