@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { checkCurrentDomainAccess } from './security/domainGuard';
 import { DomainGuardScreen } from './security/DomainGuardScreen';
 import { getPinConfig } from './security/pinLockService';
 import { PinLockOverlay } from './components/security/PinLockOverlay';
+import { SplashScreen } from './components/SplashScreen';
+import {
+  hasSeenSplashThisSession,
+  isSplashEnabled,
+  markSplashSeenThisSession,
+} from './config/splash';
 import { ensureDatabaseSeeded } from './db/seed';
 import { db } from './db/database';
 import { AppShell } from './components/layout/AppShell';
@@ -19,7 +25,11 @@ import { BackupSyncPage } from './pages/BackupSyncPage';
 import { PwaStatusBanner } from './components/pwa/PwaStatusBanner';
 import type { SyncStatusType } from './sync/googleDriveSync';
 
-function AuthenticatedShell() {
+interface AuthenticatedShellProps {
+  onPreviewSplash: () => void;
+}
+
+function AuthenticatedShell({ onPreviewSplash }: AuthenticatedShellProps) {
   const profiles = useLiveQuery(() => db.mosqueProfile.toArray(), [], []);
   const syncMeta = useLiveQuery(() => db.syncState.get('local'), []);
   const activeProfile = profiles.find((p) => !p.deletedAt);
@@ -78,7 +88,10 @@ function AuthenticatedShell() {
           element={<BackupSyncPage syncStatus={syncStatus} onSyncStatusChange={setSyncStatus} />}
         />
         <Route path="/panduan" element={<GuidePage />} />
-        <Route path="/pengaturan" element={<SettingsPage />} />
+        <Route
+          path="/pengaturan"
+          element={<SettingsPage onPreviewSplash={onPreviewSplash} />}
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
@@ -89,6 +102,11 @@ export function App() {
   const domainCheck = checkCurrentDomainAccess();
   const [ready, setReady] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
+  const [splashMosqueName, setSplashMosqueName] = useState<string | null>(null);
+  const [showSplash, setShowSplash] = useState(
+    () => domainCheck.allowed && isSplashEnabled() && !hasSeenSplashThisSession(),
+  );
+  const [previewSplash, setPreviewSplash] = useState(false);
 
   useEffect(() => {
     if (!domainCheck.allowed) return;
@@ -97,7 +115,10 @@ export function App() {
     async function init() {
       try {
         await ensureDatabaseSeeded();
+        const profiles = await db.mosqueProfile.toArray();
+        const firstActive = profiles.find((p) => !p.deletedAt);
         if (active) {
+          setSplashMosqueName(firstActive?.name ?? null);
           setReady(true);
         }
       } catch (err) {
@@ -112,8 +133,25 @@ export function App() {
     };
   }, [domainCheck.allowed]);
 
+  const handleSplashComplete = useCallback(() => {
+    markSplashSeenThisSession();
+    setShowSplash(false);
+  }, []);
+
+  // Layer 1: Domain Guard
   if (!domainCheck.allowed) {
     return <DomainGuardScreen result={domainCheck} />;
+  }
+
+  // Layer 2: Splash Screen (once per session when enabled)
+  if (showSplash) {
+    return (
+      <SplashScreen
+        dbReady={ready}
+        mosqueName={splashMosqueName}
+        onComplete={handleSplashComplete}
+      />
+    );
   }
 
   if (initError) {
@@ -138,10 +176,19 @@ export function App() {
     );
   }
 
+  // Layer 3 & 4: PIN Lock -> Main App
   return (
     <HashRouter>
-      <AuthenticatedShell />
+      <AuthenticatedShell onPreviewSplash={() => setPreviewSplash(true)} />
       <PwaStatusBanner />
+      {previewSplash && (
+        <SplashScreen
+          dbReady={true}
+          mosqueName={splashMosqueName}
+          isPreview
+          onComplete={() => setPreviewSplash(false)}
+        />
+      )}
     </HashRouter>
   );
 }

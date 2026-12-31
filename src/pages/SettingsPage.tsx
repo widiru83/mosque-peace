@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Building2, Users, Trash2, CheckCircle2, AlertCircle, PenTool } from 'lucide-react';
+import { Building2, Users, Trash2, CheckCircle2, AlertCircle, PenTool, Sparkles, Eye } from 'lucide-react';
 import { db } from '../db/database';
 import {
   saveCommitteeMember,
@@ -8,6 +8,7 @@ import {
   updateMosqueProfile,
 } from '../services/profileService';
 import { saveMediaFile, softDeleteMediaFile } from '../services/mediaService';
+import { isSplashEnabled, setSplashEnabled } from '../config/splash';
 import type { CommitteeRole } from '../types/domain';
 import { PageHeader } from '../components/layout/PageHeader';
 import { MediaAttachmentPicker } from '../components/common/MediaAttachmentPicker';
@@ -21,7 +22,11 @@ const ROLES: CommitteeRole[] = [
   'Penandatangan',
 ];
 
-export function SettingsPage() {
+interface SettingsPageProps {
+  onPreviewSplash?: () => void;
+}
+
+export function SettingsPage({ onPreviewSplash }: SettingsPageProps) {
   const profiles = useLiveQuery(() => db.mosqueProfile.toArray(), [], []);
   const members = useLiveQuery(() => db.committeeMembers.orderBy('signatureOrder').toArray(), [], []);
   const logoMedia = useLiveQuery(
@@ -51,6 +56,7 @@ export function SettingsPage() {
   const [isSigner, setIsSigner] = useState(true);
   const [signatureOrder, setSignatureOrder] = useState(1);
   const [memberMsg, setMemberMsg] = useState<string | null>(null);
+  const [splashOn, setSplashOn] = useState(() => isSplashEnabled());
 
   useEffect(() => {
     if (!profile) return;
@@ -360,6 +366,46 @@ export function SettingsPage() {
             ))
           )}
         </div>
+      </section>
+
+      {/* Pengaturan Tampilan Splash Screen */}
+      <section className="rounded-2xl bg-[#F2EFE9] border border-[#E3DDD0] p-5 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-semibold text-[#1C2421] flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#7E5E22]" aria-hidden="true" />
+              <span>Splash Screen Pembuka (Makkah &amp; Madinah)</span>
+            </h3>
+            <p className="mt-1 text-xs text-[#53605B]">
+              Tampil satu kali per sesi saat aplikasi dibuka dengan nama masjid dinamis.
+            </p>
+          </div>
+
+          {onPreviewSplash && (
+            <button
+              type="button"
+              onClick={onPreviewSplash}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#B68D40]/60 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F5C4C] hover:bg-[#FAF8F3] cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5 text-[#7E5E22]" aria-hidden="true" />
+              <span>Lihat Preview Splash Screen</span>
+            </button>
+          )}
+        </div>
+
+        <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[#1C2421] cursor-pointer pt-1">
+          <input
+            type="checkbox"
+            checked={splashOn}
+            onChange={(e) => {
+              const next = e.target.checked;
+              setSplashOn(next);
+              setSplashEnabled(next);
+            }}
+            className="rounded border-[#E3DDD0] text-[#0F5C4C]"
+          />
+          <span>Tampilkan Splash Screen saat membuka aplikasi</span>
+        </label>
       </section>
     </div>
   );
