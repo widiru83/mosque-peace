@@ -16,16 +16,21 @@ import {
 } from '../services/financeService';
 import { formatRupiah } from '../theme/tokens';
 import { PageHeader } from '../components/layout/PageHeader';
+import { CashflowTrendCard } from '../components/dashboard/CashflowTrendCard';
 
 export function HomePage() {
   const funds = useLiveQuery(() => db.funds.orderBy('sortOrder').toArray(), [], []);
   const accounts = useLiveQuery(() => db.accounts.orderBy('sortOrder').toArray(), [], []);
   const transactions = useLiveQuery(() => db.transactions.toArray(), [], []);
   const activities = useLiveQuery(() => db.activities.toArray(), [], []);
+  const profiles = useLiveQuery(() => db.mosqueProfile.toArray(), [], []);
+  const mediaFiles = useLiveQuery(() => db.mediaFiles.where('kind').equals('logo').toArray(), [], []);
 
   const currentMonthKey = new Date().toISOString().slice(0, 7);
   const activeFunds = funds.filter((f) => !f.deletedAt);
   const activeAccounts = accounts.filter((a) => !a.deletedAt);
+  const profile = profiles.find((p) => !p.deletedAt);
+  const logoMedia = mediaFiles.find((m) => !m.deletedAt);
   const activeEvents = activities.filter(
     (a) => !a.deletedAt && a.type === 'event' && (a.status === 'planned' || a.status === 'ongoing'),
   );
@@ -92,6 +97,14 @@ export function HomePage() {
           </p>
         </article>
       </section>
+
+      {/* Tren Pemasukan & Pengeluaran (Interactive Chart + Export PNG) */}
+      <CashflowTrendCard
+        transactions={transactions}
+        funds={activeFunds}
+        profile={profile}
+        logoMedia={logoMedia}
+      />
 
       {/* Rincian per Kantong Dana */}
       <section aria-labelledby="heading-kantong-dana" className="space-y-3">
