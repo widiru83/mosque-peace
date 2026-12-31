@@ -13,7 +13,13 @@ import {
   History,
   Paperclip,
   Plus,
+  FileSpreadsheet,
+  Download,
 } from 'lucide-react';
+import {
+  exportCashbookCsv,
+  exportCashbookExcel,
+} from '../utils/cashbookExport';
 import { db } from '../db/database';
 import {
   createTransaction,
@@ -277,8 +283,41 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
         </div>
       </div>
 
-      {!readOnly && (
-        <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={cashbook.filteredItems.length === 0}
+            onClick={() =>
+              exportCashbookCsv(
+                cashbook.filteredItems,
+                { fundMap, accountMap, activityMap },
+                filters.preset === 'month' ? filters.monthKey : filters.preset,
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D5DCE4] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C2421] hover:bg-[#F2EFE9] disabled:opacity-45 cursor-pointer"
+          >
+            <Download className="h-3.5 w-3.5 text-[#0F5C4C]" />
+            <span>Export CSV</span>
+          </button>
+          <button
+            type="button"
+            disabled={cashbook.filteredItems.length === 0}
+            onClick={() =>
+              exportCashbookExcel(
+                cashbook.filteredItems,
+                { fundMap, accountMap, activityMap },
+                filters.preset === 'month' ? filters.monthKey : filters.preset,
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#B68D40]/60 bg-[#FAF8F3] px-3.5 py-2 text-xs font-semibold text-[#7E5E22] hover:bg-[#F2EFE9] disabled:opacity-45 cursor-pointer"
+          >
+            <FileSpreadsheet className="h-3.5 w-3.5 text-[#7E5E22]" />
+            <span>Export Excel (.xls)</span>
+          </button>
+        </div>
+
+        {!readOnly && (
           <button
             type="button"
             onClick={() => setShowForm((s) => !s)}
@@ -287,8 +326,8 @@ export function TransactionsPage({ quickRecordMode = false }: TransactionsPagePr
             <Plus className="h-4 w-4" />
             <span>{showForm ? 'Sembunyikan Form Catat' : '+ Catat Transaksi'}</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Form Catat Transaksi */}
       {showForm && !readOnly && (
