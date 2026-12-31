@@ -1,0 +1,149 @@
+import { useEffect, useState } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { checkCurrentDomainAccess } from './security/domainGuard';
+import { DomainGuardScreen } from './security/DomainGuardScreen';
+import { getPinConfig } from './security/pinLockService';
+import { PinLockOverlay } from './components/security/PinLockOverlay';
+import { ensureDatabaseSeeded } from './db/seed';
+import { db } from './db/database';
+import { AppShell } from './components/layout/AppShell';
+import { HomePage } from './pages/HomePage';
+import { FundsAccountsPage } from './pages/FundsAccountsPage';
+import { TransactionsPage } from './pages/TransactionsPage';
+import { ActivitiesPage } from './pages/ActivitiesPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { ReportsPage } from './pages/ReportsPage';
+import { GuidePage } from './pages/GuidePage';
+import { BackupSyncPage } from './pages/BackupSyncPage';
+import { PwaStatusBanner } from './components/pwa/PwaStatusBanner';
+import type { SyncStatusType } from './sync/googleDriveSync';
+
+function AuthenticatedShell() {
+  const profiles = useLiveQuery(() => db.mosqueProfile.toArray(), [], []);
+  const syncMeta = useLiveQuery(() => db.syncState.get('local'), []);
+  const activeProfile = profiles.find((p) => !p.deletedAt);
+  const mosqueName = activeProfile?.name ?? 'Masjid Agung Al-Mubarok';
+
+  const [syncStatus, setSyncStatus] = useState<SyncStatusType>('Lokal Saja');
+  const [locked, setLocked] = useState(() => Boolean(getPinConfig()?.enabled));
+
+  useEffect(() => {
+    if (syncStatus === 'Sedang Menyinkronkan' || syncStatus === 'Konflik') return;
+    if (syncMeta?.provider === 'google_drive' && syncMeta.lastSyncedAt) {
+      setSyncStatus('Tersinkron');
+    } else {
+      setSyncStatus('Lokal Saja');
+    }
+  }, [syncMeta?.provider, syncMeta?.lastSyncedAt, syncStatus]);
+
+  // Idle auto-lock timer
+  useEffect(() => {
+    const cfg = getPinConfig();
+    if (!cfg || !cfg.enabled || cfg.idleMinutes <= 0 || locked) return;
+
+    let timerId = window.setTimeout(() => setLocked(true), cfg.idleMinutes * 60_000);
+    const resetTimer = () => {
+      window.clearTimeout(timerId);
+      const latestCfg = getPinConfig();
+      if (latestCfg?.enabled && latestCfg.idleMinutes > 0) {
+        timerId = window.setTimeout(() => setLocked(true), latestCfg.idleMinutes * 60_000);
+      }
+    };
+
+    window.addEventListener('pointerdown', resetTimer, { passive: true });
+    window.addEventListener('keydown', resetTimer, { passive: true });
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('pointerdown', resetTimer);
+      window.removeEventListener('keydown', resetTimer);
+    };
+  }, [locked]);
+
+  if (locked) {
+    return <PinLockOverlay mosqueName={mosqueName} onUnlocked={() => setLocked(false)} />;
+  }
+
+  return (
+    <AppShell mosqueName={mosqueName} syncStatus={syncStatus}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/transaksi" element={<TransactionsPage />} />
+        <Route path="/catat" element={<TransactionsPage quickRecordMode />} />
+        <Route path="/kegiatan" element={<ActivitiesPage />} />
+        <Route path="/laporan" element={<ReportsPage />} />
+        <Route path="/dana" element={<FundsAccountsPage />} />
+        <Route
+          path="/backup"
+          element={<BackupSyncPage syncStatus={syncStatus} onSyncStatusChange={setSyncStatus} />}
+        />
+        <Route path="/panduan" element={<GuidePage />} />
+        <Route path="/pengaturan" element={<SettingsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AppShell>
+  );
+}
+
+export function App() {
+  const domainCheck = checkCurrentDomainAccess();
+  const [ready, setReady] = useState(false);
+  const [initError, setInitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!domainCheck.allowed) return;
+
+    let active = true;
+    async function init() {
+      try {
+        await ensureDatabaseSeeded();
+        if (active) {
+          setReady(true);
+        }
+      } catch (err) {
+        if (active) {
+          setInitError(err instanceof Error ? err.message : 'Gagal menginisialisasi IndexedDB.');
+        }
+      }
+    }
+    void init();
+    return () => {
+      active = false;
+    };
+  }, [domainCheck.allowed]);
+
+  if (!domainCheck.allowed) {
+    return <DomainGuardScreen result={domainCheck} />;
+  }
+
+  if (initError) {
+    return (
+      <main className="min-h-screen bg-[#FAF8F3] text-[#1C2421] flex items-center justify-center p-6">
+        <div className="max-w-md rounded-2xl bg-white border border-[#E3DDD0] p-6 text-center">
+          <h1 className="text-lg font-bold text-[#1C2421]">Gagal Membuka Database Lokal</h1>
+          <p className="mt-2 text-sm text-[#53605B]">{initError}</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!ready) {
+    return (
+      <main className="min-h-screen bg-[#FAF8F3] text-[#1C2421] flex items-center justify-center p-6">
+        <div className="text-center space-y-2">
+          <div className="mx-auto h-8 w-8 rounded-full border-2 border-[#0F5C4C] border-t-transparent animate-spin" />
+          <p className="text-sm font-medium text-[#53605B]">Menyiapkan Mosque Peace...</p>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <HashRouter>
+      <AuthenticatedShell />
+      <PwaStatusBanner />
+    </HashRouter>
+  );
+}
+
+export default App;
