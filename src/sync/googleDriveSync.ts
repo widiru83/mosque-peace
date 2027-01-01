@@ -88,14 +88,19 @@ export type SyncExecutionResult =
       ) => Promise<SyncExecutionResult>;
     };
 
+export const DEFAULT_GOOGLE_CLIENT_ID =
+  '520684191850-o08ko57p4f2gfa8e41qomn5ooas1h11d.apps.googleusercontent.com';
+
 export function getGoogleClientId(): string {
   const envId = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined)?.trim();
   if (envId) return envId;
   try {
-    return window.localStorage.getItem(CLIENT_ID_STORAGE_KEY)?.trim() ?? '';
+    const custom = window.localStorage.getItem(CLIENT_ID_STORAGE_KEY)?.trim();
+    if (custom) return custom;
   } catch {
-    return '';
+    // ignore
   }
+  return DEFAULT_GOOGLE_CLIENT_ID;
 }
 
 export function saveCustomGoogleClientId(clientId: string): void {

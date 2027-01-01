@@ -425,30 +425,16 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
         </div>
 
         <p className="text-xs text-[#5B6B7C] leading-relaxed">
-          Sinkronisasi langsung dari browser ke folder <code>MosquePeace_Sync</code> di Google Drive
-          menggunakan scope minimal <code>drive.file</code>. Aplikasi tetap berjalan 100% lokal tanpa error jika Google Client ID dikosongkan.
+          Sinkronisasi langsung dari perangkat ke folder <code>MosquePeace_Sync</code> di Google Drive
+          Anda menggunakan scope minimal <code>drive.file</code>. Cukup klik <strong>Sinkronkan Sekarang</strong> untuk menghubungkan akun Google Anda.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-          <div className="sm:col-span-2">
-            <label htmlFor="gdrive-cid" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
-              Google OAuth Client ID (Opsional jika belum diset di env)
-            </label>
-            <input
-              id="gdrive-cid"
-              type="text"
-              value={clientIdInput}
-              onChange={(e) => setClientIdInput(e.target.value)}
-              placeholder="1234567890-xxxx.apps.googleusercontent.com"
-              className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2 text-xs font-mono"
-            />
-          </div>
-
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             disabled={syncStatus === 'Sedang Menyinkronkan'}
             onClick={handleSyncGoogleDrive}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1565C0] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0D47A1] disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw
               className={`h-4 w-4 ${syncStatus === 'Sedang Menyinkronkan' ? 'animate-spin' : ''}`}
@@ -457,6 +443,25 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             <span>Sinkronkan Sekarang</span>
           </button>
         </div>
+
+        <details className="text-xs text-[#5B6B7C]">
+          <summary className="cursor-pointer font-medium hover:text-[#1E293B]">
+            Pengaturan Lanjutan (Opsional: Custom OAuth Client ID)
+          </summary>
+          <div className="mt-2.5">
+            <label htmlFor="gdrive-cid" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
+              Custom Google OAuth Client ID (Kosongkan untuk memakai Client ID resmi Widiru Studio)
+            </label>
+            <input
+              id="gdrive-cid"
+              type="text"
+              value={clientIdInput}
+              onChange={(e) => setClientIdInput(e.target.value)}
+              placeholder="Otomatis menggunakan Client ID resmi Widiru Studio"
+              className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2 text-xs font-mono"
+            />
+          </div>
+        </details>
 
         {syncMeta?.lastSyncedAt && (
           <p className="text-[11px] text-[#5B6B7C]">
