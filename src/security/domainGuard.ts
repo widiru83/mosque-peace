@@ -33,8 +33,9 @@ export function evaluateDomainAccess(
   }
 
   const isValidOfficial = hostname === ALLOWED_HOSTNAME;
+  const isValidLegacy = hostname === 'widiru83.github.io' && pathname.startsWith('/mosque-peace');
 
-  if (isValidOfficial) {
+  if (isValidOfficial || isValidLegacy) {
     return {
       allowed: true,
       reason: 'official_host',
