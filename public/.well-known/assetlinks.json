@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.widirustudio.mosquepeace",
       "sha256_cert_fingerprints": [
-        "5C:B4:D4:8B:0E:27:83:00:5E:23:0D:63:2D:FC:C9:80:21:D8:CD:52:3E:B9:BF:0B:E0:30:84:66:30:D2:04:DB"
+        "5C:B4:D4:8B:0E:27:83:00:5E:23:0D:63:2D:FC:C9:80:21:D8:CD:52:3E:B9:BF:0B:E0:30:84:66:30:D2:04:DB",
+        "33:11:7E:58:B2:CA:FB:A5:4D:CF:E8:35:23:7F:8F:8F:65:8D:AB:44:93:5F:E3:F0:40:02:B3:40:5F:9F:9F:57"
       ]
     }
   }
