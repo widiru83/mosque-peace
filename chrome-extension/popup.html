@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mosque Peace</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 336px;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        background: #eceff4;
+        color: #1e293b;
+      }
+      .card {
+        background: #ffffff;
+        margin: 12px;
+        border: 1px solid #d5dce4;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .header {
+        background: #f6f8fb;
+        border-bottom: 1px solid #d5dce4;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .header img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #1565c0;
+        margin: 0;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 2px 0 0;
+        color: #1e293b;
+      }
+      .body {
+        padding: 14px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #5b6b7c;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 14px;
+      }
+      .badge {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #e8f1fb;
+        color: #1565c0;
+        border: 1px solid #cfe2f7;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: #1565c0;
+        color: #ffffff;
+        margin-bottom: 8px;
+      }
+      .btn-primary:hover {
+        background: #0d47a1;
+      }
+      .btn-secondary {
+        background: #f6f8fb;
+        color: #1e293b;
+        border: 1px solid #d5dce4;
+      }
+      .btn-secondary:hover {
+        background: #eceff4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <img src="icons/icon-48.png" alt="Mosque Peace" />
+        <div>
+          <p class="eyebrow">Local-First PWA</p>
+          <h1>Mosque Peace</h1>
+        </div>
+      </div>
+      <div class="body">
+        Free mosque financial governance, segregated funds (Operational, Restricted, ZIS), activity calendar, and 1-click WhatsApp &amp; A4 PDF reports.
+        <div class="badges">
+          <span class="badge">100% Free</span>
+          <span class="badge">Local IndexedDB</span>
+          <span class="badge">Zero Server</span>
+        </div>
+        <button id="open-app" class="btn btn-primary" type="button">
+          Open Mosque Peace
+        </button>
+        <button id="open-reports" class="btn btn-secondary" type="button">
+          Open Reports (WA &amp; PDF)
+        </button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
