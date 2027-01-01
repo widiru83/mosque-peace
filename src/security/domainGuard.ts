@@ -1,5 +1,5 @@
-export const ALLOWED_HOSTNAME = 'widiru83.github.io';
-export const ALLOWED_PATH_PREFIX = '/mosque-peace';
+export const ALLOWED_HOSTNAME = 'mosque.widirustudio.com';
+export const ALLOWED_PATH_PREFIX = '';
 
 export interface DomainAccessResult {
   allowed: boolean;
@@ -32,10 +32,10 @@ export function evaluateDomainAccess(
     };
   }
 
-  const isValidHost = hostname === ALLOWED_HOSTNAME;
-  const isValidPath = pathname.startsWith(ALLOWED_PATH_PREFIX);
+  const isValidOfficial = hostname === ALLOWED_HOSTNAME;
+  const isValidLegacy = hostname === 'widiru83.github.io' && pathname.startsWith('/mosque-peace');
 
-  if (isValidHost && isValidPath) {
+  if (isValidOfficial || isValidLegacy) {
     return {
       allowed: true,
       reason: 'official_host',
