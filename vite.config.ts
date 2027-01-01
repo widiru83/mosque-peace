@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: '/',
+  base: './',
   plugins: [
     react(),
     tailwindcss(),
@@ -15,26 +15,26 @@ export default defineConfig({
         name: 'Mosque Peace',
         short_name: 'Mosque Peace',
         description: 'Aplikasi PWA Tata Kelola Keuangan, Kegiatan, & Pelaporan Masjid',
-        scope: '/',
-        start_url: '/',
+        scope: './',
+        start_url: './',
         display: 'standalone',
         theme_color: '#1565C0',
         background_color: '#ECEFF4',
         icons: [
           {
-            src: '/pwa-192x192.png',
+            src: './pwa-192x192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/pwa-512x512.png',
+            src: './pwa-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/pwa-maskable-512x512.png',
+            src: './pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
