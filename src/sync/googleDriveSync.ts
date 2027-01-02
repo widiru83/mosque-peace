@@ -365,15 +365,44 @@ export async function syncWithGoogleDrive(token: string): Promise<SyncExecutionR
     db.mediaFiles.toArray(),
   ]);
 
+  const isFreshLocalSeed =
+    !lastSyncedAt &&
+    remoteState !== null &&
+    localTxs.length === 0 &&
+    localActivities.length === 0 &&
+    localMembers.length === 0 &&
+    localLocks.length === 0 &&
+    localMedia.length === 0;
+
   const rt = remoteState?.tables;
-  const rProfile = mergeEntityCollections('mosqueProfile', localProfile, rt?.mosqueProfile ?? [], lastSyncedAt);
+  const rProfile = mergeEntityCollections(
+    'mosqueProfile',
+    isFreshLocalSeed ? [] : localProfile,
+    rt?.mosqueProfile ?? [],
+    lastSyncedAt,
+  );
   const rMembers = mergeEntityCollections('committeeMembers', localMembers, rt?.committeeMembers ?? [], lastSyncedAt);
-  const rFunds = mergeEntityCollections('funds', localFunds, rt?.funds ?? [], lastSyncedAt);
-  const rAccounts = mergeEntityCollections('accounts', localAccounts, rt?.accounts ?? [], lastSyncedAt);
+  const rFunds = mergeEntityCollections(
+    'funds',
+    isFreshLocalSeed ? [] : localFunds,
+    rt?.funds ?? [],
+    lastSyncedAt,
+  );
+  const rAccounts = mergeEntityCollections(
+    'accounts',
+    isFreshLocalSeed ? [] : localAccounts,
+    rt?.accounts ?? [],
+    lastSyncedAt,
+  );
   const rActivities = mergeEntityCollections('activities', localActivities, rt?.activities ?? [], lastSyncedAt);
   const rTxs = mergeEntityCollections('transactions', localTxs, rt?.transactions ?? [], lastSyncedAt);
   const rLocks = mergeEntityCollections('periodLocks', localLocks, rt?.periodLocks ?? [], lastSyncedAt);
-  const rLogs = mergeEntityCollections('auditLogs', localLogs, rt?.auditLogs ?? [], lastSyncedAt);
+  const rLogs = mergeEntityCollections(
+    'auditLogs',
+    isFreshLocalSeed ? [] : localLogs,
+    rt?.auditLogs ?? [],
+    lastSyncedAt,
+  );
 
   const allConflicts: SyncConflict[] = [
     ...rProfile.conflicts,
