@@ -520,6 +520,15 @@ export async function syncWithGoogleDrive(token: string): Promise<SyncExecutionR
           db.syncState,
         ],
         async () => {
+          if (isFreshLocalSeed) {
+            await Promise.all([
+              db.mosqueProfile.clear(),
+              db.funds.clear(),
+              db.accounts.clear(),
+              db.auditLogs.clear(),
+            ]);
+          }
+
           const putAll = async <T>(
             table: { bulkPut: (rows: T[]) => Promise<unknown> },
             a: T[],
