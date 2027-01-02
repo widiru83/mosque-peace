@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { checkCurrentDomainAccess } from './security/domainGuard';
@@ -20,6 +20,12 @@ import { GuidePage } from './pages/GuidePage';
 import { BackupSyncPage } from './pages/BackupSyncPage';
 import { PwaStatusBanner } from './components/pwa/PwaStatusBanner';
 import type { SyncStatusType } from './sync/googleDriveSync';
+import {
+  AUTO_SYNC_DEBOUNCE_MS,
+  AUTO_SYNC_INTERVAL_MS,
+  runBackgroundGoogleDriveSync,
+  subscribeLocalMutations,
+} from './sync/autoSync';
 
 interface AuthenticatedShellProps {
   onPreviewSplash: () => void;
@@ -33,15 +39,48 @@ function AuthenticatedShell({ onPreviewSplash }: AuthenticatedShellProps) {
 
   const [syncStatus, setSyncStatus] = useState<SyncStatusType>('Lokal Saja');
   const [locked, setLocked] = useState(() => Boolean(getPinConfig()?.enabled));
+  const syncProviderRef = useRef<string | undefined>(syncMeta?.provider);
+  syncProviderRef.current = syncMeta?.provider;
 
   useEffect(() => {
-    if (syncStatus === 'Sedang Menyinkronkan' || syncStatus === 'Konflik') return;
+    if (syncStatus === 'Sedang Menyinkronkan' || syncStatus === 'Konflik' || syncStatus === 'Perlu Sync') {
+      return;
+    }
     if (syncMeta?.provider === 'google_drive' && syncMeta.lastSyncedAt) {
       setSyncStatus('Tersinkron');
     } else {
       setSyncStatus('Lokal Saja');
     }
   }, [syncMeta?.provider, syncMeta?.lastSyncedAt, syncStatus]);
+
+  // Auto-sync on every local create/update/delete (debounced) and every 15 minutes while open
+  useEffect(() => {
+    let debounceTimer: number | undefined;
+
+    const unsubscribe = subscribeLocalMutations(() => {
+      if (syncProviderRef.current !== 'google_drive') return;
+      setSyncStatus((prev) => (prev === 'Sedang Menyinkronkan' ? prev : 'Perlu Sync'));
+      if (debounceTimer !== undefined) {
+        window.clearTimeout(debounceTimer);
+      }
+      debounceTimer = window.setTimeout(() => {
+        void runBackgroundGoogleDriveSync(setSyncStatus);
+      }, AUTO_SYNC_DEBOUNCE_MS);
+    });
+
+    const intervalId = window.setInterval(() => {
+      if (syncProviderRef.current !== 'google_drive') return;
+      void runBackgroundGoogleDriveSync(setSyncStatus);
+    }, AUTO_SYNC_INTERVAL_MS);
+
+    return () => {
+      unsubscribe();
+      if (debounceTimer !== undefined) {
+        window.clearTimeout(debounceTimer);
+      }
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   // Idle auto-lock timer
   useEffect(() => {

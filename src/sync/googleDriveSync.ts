@@ -27,14 +27,21 @@ export type SyncStatusType =
   | 'Sedang Menyinkronkan'
   | 'Konflik';
 
-const CLIENT_ID_STORAGE_KEY = 'mosque_peace_google_client_id_v1';
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+const TOKEN_STORAGE_KEY = 'mosque_peace_gdrive_token_v1';
 const SYNC_FOLDER_NAME = 'MosquePeace_Sync';
 const MEDIA_FOLDER_NAME = 'media';
 const STATE_FILE_NAME = 'mosque-peace-state.json';
 
+let isApplyingRemoteSync = false;
+
+export function getIsApplyingRemoteSync(): boolean {
+  return isApplyingRemoteSync;
+}
+
 interface GisTokenResponse {
   access_token?: string;
+  expires_in?: number;
   error?: string;
 }
 
@@ -94,23 +101,44 @@ export const DEFAULT_GOOGLE_CLIENT_ID =
 export function getGoogleClientId(): string {
   const envId = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined)?.trim();
   if (envId) return envId;
-  try {
-    const custom = window.localStorage.getItem(CLIENT_ID_STORAGE_KEY)?.trim();
-    if (custom) return custom;
-  } catch {
-    // ignore
-  }
   return DEFAULT_GOOGLE_CLIENT_ID;
 }
 
-export function saveCustomGoogleClientId(clientId: string): void {
+export function getCachedGoogleDriveToken(): string | null {
   try {
-    const trimmed = clientId.trim();
-    if (!trimmed) {
-      window.localStorage.removeItem(CLIENT_ID_STORAGE_KEY);
-    } else {
-      window.localStorage.setItem(CLIENT_ID_STORAGE_KEY, trimmed);
+    const raw = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { token?: unknown; expiresAt?: unknown };
+    if (
+      typeof parsed.token === 'string' &&
+      parsed.token.length > 0 &&
+      typeof parsed.expiresAt === 'number' &&
+      parsed.expiresAt > Date.now()
+    ) {
+      return parsed.token;
     }
+    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function saveCachedGoogleDriveToken(token: string, expiresInSeconds?: number): void {
+  try {
+    const ttlSeconds = Math.max(60, (expiresInSeconds ?? 3600) - 120);
+    window.localStorage.setItem(
+      TOKEN_STORAGE_KEY,
+      JSON.stringify({ token, expiresAt: Date.now() + ttlSeconds * 1000 }),
+    );
+  } catch {
+    // ignore
+  }
+}
+
+export function clearCachedGoogleDriveToken(): void {
+  try {
+    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
   } catch {
     // ignore
   }
@@ -142,11 +170,14 @@ function loadGisScript(): Promise<void> {
 }
 
 export async function requestGoogleDriveToken(): Promise<string> {
+  const cached = getCachedGoogleDriveToken();
+  if (cached) {
+    return cached;
+  }
+
   const clientId = getGoogleClientId();
   if (!clientId) {
-    throw new Error(
-      'Google Client ID belum dikonfigurasi. Isi VITE_GOOGLE_CLIENT_ID atau masukkan Client ID di Pengaturan Sync.',
-    );
+    throw new Error('Google Client ID belum dikonfigurasi.');
   }
   await loadGisScript();
   const w = window as unknown as GisWindow;
@@ -164,6 +195,7 @@ export async function requestGoogleDriveToken(): Promise<string> {
           reject(new Error(resp.error || 'Otorisasi Google Drive dibatalkan.'));
           return;
         }
+        saveCachedGoogleDriveToken(resp.access_token, resp.expires_in);
         resolve(resp.access_token);
       },
     });
@@ -180,6 +212,9 @@ async function driveFetch(token: string, url: string, init?: RequestInit): Promi
     },
   });
   if (!res.ok) {
+    if (res.status === 401) {
+      clearCachedGoogleDriveToken();
+    }
     const msg = await res.text().catch(() => res.statusText);
     throw new Error(`Google Drive API error (${res.status}): ${msg}`);
   }
@@ -439,50 +474,55 @@ export async function syncWithGoogleDrive(token: string): Promise<SyncExecutionR
     });
 
     // Apply pulled records and conflict resolutions atomically to IndexedDB
-    await db.transaction(
-      'rw',
-      [
-        db.mosqueProfile,
-        db.committeeMembers,
-        db.funds,
-        db.accounts,
-        db.activities,
-        db.transactions,
-        db.periodLocks,
-        db.auditLogs,
-        db.mediaFiles,
-        db.syncState,
-      ],
-      async () => {
-        const putAll = async <T>(
-          table: { bulkPut: (rows: T[]) => Promise<unknown> },
-          a: T[],
-          b: T[],
-        ) => {
-          const combined = [...a, ...b];
-          if (combined.length) await table.bulkPut(combined);
-        };
+    isApplyingRemoteSync = true;
+    try {
+      await db.transaction(
+        'rw',
+        [
+          db.mosqueProfile,
+          db.committeeMembers,
+          db.funds,
+          db.accounts,
+          db.activities,
+          db.transactions,
+          db.periodLocks,
+          db.auditLogs,
+          db.mediaFiles,
+          db.syncState,
+        ],
+        async () => {
+          const putAll = async <T>(
+            table: { bulkPut: (rows: T[]) => Promise<unknown> },
+            a: T[],
+            b: T[],
+          ) => {
+            const combined = [...a, ...b];
+            if (combined.length) await table.bulkPut(combined);
+          };
 
-        await putAll(db.mosqueProfile, rProfile.toInsertOrUpdateLocal, fProfile.updatedLocalRecords);
-        await putAll(db.committeeMembers, rMembers.toInsertOrUpdateLocal, fMembers.updatedLocalRecords);
-        await putAll(db.funds, rFunds.toInsertOrUpdateLocal, fFunds.updatedLocalRecords);
-        await putAll(db.accounts, rAccounts.toInsertOrUpdateLocal, fAccounts.updatedLocalRecords);
-        await putAll(db.activities, rActivities.toInsertOrUpdateLocal, fActivities.updatedLocalRecords);
-        await putAll(db.transactions, rTxs.toInsertOrUpdateLocal, fTxs.updatedLocalRecords);
-        await putAll(db.periodLocks, rLocks.toInsertOrUpdateLocal, fLocks.updatedLocalRecords);
-        await putAll(db.auditLogs, rLogs.toInsertOrUpdateLocal, fLogs.updatedLocalRecords);
-        if (downloadedMedia.length) await db.mediaFiles.bulkPut(downloadedMedia);
+          await putAll(db.mosqueProfile, rProfile.toInsertOrUpdateLocal, fProfile.updatedLocalRecords);
+          await putAll(db.committeeMembers, rMembers.toInsertOrUpdateLocal, fMembers.updatedLocalRecords);
+          await putAll(db.funds, rFunds.toInsertOrUpdateLocal, fFunds.updatedLocalRecords);
+          await putAll(db.accounts, rAccounts.toInsertOrUpdateLocal, fAccounts.updatedLocalRecords);
+          await putAll(db.activities, rActivities.toInsertOrUpdateLocal, fActivities.updatedLocalRecords);
+          await putAll(db.transactions, rTxs.toInsertOrUpdateLocal, fTxs.updatedLocalRecords);
+          await putAll(db.periodLocks, rLocks.toInsertOrUpdateLocal, fLocks.updatedLocalRecords);
+          await putAll(db.auditLogs, rLogs.toInsertOrUpdateLocal, fLogs.updatedLocalRecords);
+          if (downloadedMedia.length) await db.mediaFiles.bulkPut(downloadedMedia);
 
-        await db.syncState.put({
-          id: 'local',
-          deviceId,
-          lastSyncedAt: syncedAt,
-          remoteFolderId: rootFolderId,
-          provider: 'google_drive',
-          updatedAt: syncedAt,
-        });
-      },
-    );
+          await db.syncState.put({
+            id: 'local',
+            deviceId,
+            lastSyncedAt: syncedAt,
+            remoteFolderId: rootFolderId,
+            provider: 'google_drive',
+            updatedAt: syncedAt,
+          });
+        },
+      );
+    } finally {
+      isApplyingRemoteSync = false;
+    }
 
     const pulledCount =
       rProfile.toInsertOrUpdateLocal.length +

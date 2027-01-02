@@ -30,9 +30,7 @@ import {
   type StorageHealthInfo,
 } from '../services/backupService';
 import {
-  getGoogleClientId,
   requestGoogleDriveToken,
-  saveCustomGoogleClientId,
   syncWithGoogleDrive,
   type SyncExecutionResult,
   type SyncStatusType,
@@ -71,7 +69,6 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
   const [pinErr, setPinErr] = useState<string | null>(null);
 
   // Google Drive Sync state
-  const [clientIdInput, setClientIdInput] = useState(() => getGoogleClientId());
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [pendingConflicts, setPendingConflicts] = useState<{
@@ -189,7 +186,6 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
   async function handleSyncGoogleDrive() {
     setSyncError(null);
     setSyncMessage(null);
-    saveCustomGoogleClientId(clientIdInput);
     onSyncStatusChange('Sedang Menyinkronkan');
 
     try {
@@ -426,7 +422,9 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
 
         <p className="text-xs text-[#5B6B7C] leading-relaxed">
           Sinkronisasi langsung dari perangkat ke folder <code>MosquePeace_Sync</code> di Google Drive
-          Anda menggunakan scope minimal <code>drive.file</code>. Cukup klik <strong>Sinkronkan Sekarang</strong> untuk menghubungkan akun Google Anda.
+          Anda menggunakan scope minimal <code>drive.file</code>. Cukup klik <strong>Sinkronkan Sekarang</strong> untuk
+          menghubungkan akun Google Anda. Setelah terhubung, aplikasi menyinkronkan otomatis setiap ada perubahan data
+          (tambah, ubah, hapus) dan setiap 15 menit selama aplikasi terbuka.
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -443,25 +441,6 @@ export function BackupSyncPage({ syncStatus, onSyncStatusChange }: BackupSyncPag
             <span>Sinkronkan Sekarang</span>
           </button>
         </div>
-
-        <details className="text-xs text-[#5B6B7C]">
-          <summary className="cursor-pointer font-medium hover:text-[#1E293B]">
-            Pengaturan Lanjutan (Opsional: Custom OAuth Client ID)
-          </summary>
-          <div className="mt-2.5">
-            <label htmlFor="gdrive-cid" className="block text-xs font-semibold text-[#1E293B] mb-1.5">
-              Custom Google OAuth Client ID (Kosongkan untuk memakai Client ID resmi Widiru Studio)
-            </label>
-            <input
-              id="gdrive-cid"
-              type="text"
-              value={clientIdInput}
-              onChange={(e) => setClientIdInput(e.target.value)}
-              placeholder="Otomatis menggunakan Client ID resmi Widiru Studio"
-              className="w-full rounded-xl border border-[#D5DCE4] px-3.5 py-2 text-xs font-mono"
-            />
-          </div>
-        </details>
 
         {syncMeta?.lastSyncedAt && (
           <p className="text-[11px] text-[#5B6B7C]">
